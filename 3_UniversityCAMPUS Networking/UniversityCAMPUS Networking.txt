@@ -1,0 +1,579 @@
+
+
+----------------------------------------------------------------------------------
+|					Routers					 |
+----------------------------------------------------------------------------------
+Main_Campus_R1:
+
+Main_Campus_R1#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+Main_Campus_R1(config)#
+Main_Campus_R1(config)#interface g0/2
+Main_Campus_R1(config-if)# ip address 10.10.10.9 255.255.255.252
+Main_Campus_R1(config-if)# no shutdown
+Main_Campus_R1(config-if)#end
+Main_Campus_R1#wr
+Building configuration...
+*Dec 20 22:46:19.327: %SYS-5-CONFIG_I: Configured from console by console[OK]
+
+
+Main_Campus_R1#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+Main_Campus_R1(config)#router ospf 1
+Main_Campus_R1(config-router)#router-id 2.2.2.2
+Main_Campus_R1(config-router)#network 10.10.10.0 0.0.0.3 area 0
+Main_Campus_R1(config-router)#network 10.10.10.4 0.0.0.3 area 0
+Main_Campus_R1(config-router)#network 10.10.10.8 0.0.0.3 area 0
+Main_Campus_R1(config-router)#end
+Main_Campus_R1#wr
+Building configuration...
+*Dec 20 23:22:53.593: %SYS-5-CONFIG_I: Configured from console by console[OK]
+----------------------------------------------------------------------------------
+
+
+
+
+Cloud_R1:
+
+Cloud_R1#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+Cloud_R1(config)#interface gigabitEthernet 0/0 
+Cloud_R1(config-if)#ip address 10.10.10.6 255.255.255.252
+Cloud_R1(config-if)#no shutdown
+Cloud_R1(config-if)#end
+Cloud_R1#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+Cloud_R1(config)#interface gigabitEthernet 0/1 
+Cloud_R1(config-if)#ip address 20.0.0.1 255.255.255.252
+Cloud_R1(config-if)#no shutdown
+Cloud_R1(config-if)#end
+Cloud_R1#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+Cloud_R1(config)#interface gigabitEthernet 0/2 
+Cloud_R1(config-if)#ip address 10.10.10.18 255.255.255.252
+Cloud_R1(config-if)#no shutdown
+Cloud_R1(config-if)#end
+Cloud_R1#wr
+
+
+
+
+Cloud_R1#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+Cloud_R1(config)#router ospf 4
+Cloud_R1(config-router)#router-id 5.5.5.5
+Cloud_R1(config-router)#network 10.10.10.4 0.0.0.3 area 0
+Cloud_R1(config-router)#network 20.0.0.0 0.0.0.3 area 0
+Cloud_R1(config-router)#network 10.10.10.16 0.0.0.3 area 0 
+Cloud_R1(config-router)#end
+Cloud_R1#wr
+Building configuration...
+[OK]
+----------------------------------------------------------------------------------
+
+Branch_Network_R1:
+
+Branch_Network_R1#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+Branch_Network_R1(config)#interface gigabitEthernet 0/0 
+Branch_Network_R1(config-if)#ip address 10.10.10.1 255.255.255.252
+Branch_Network_R1(config-if)#no shutdown
+Branch_Network_R1(config-if)#end
+Branch_Network_R1#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+Branch_Network_R1(config)#interface gigabitEthernet 0/1 
+Branch_Network_R1(config-if)#ip address 10.10.10.13 255.255.255.252
+Branch_Network_R1(config-if)#no shutdown
+Branch_Network_R1(config-if)#end
+Branch_Network_R1#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+Branch_Network_R1(config)#interface gigabitEthernet 0/2 
+Branch_Network_R1(config-if)#ip address 10.10.10.17 255.255.255.252
+Branch_Network_R1(config-if)#no shutdown
+Branch_Network_R1(config-if)#end
+Branch_Network_R1#wr
+
+
+Branch_Network_R1#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+Branch_Network_R1(config)#router ospf 3
+Branch_Network_R1(config-router)#router-id 4.4.4.4
+Branch_Network_R1(config-router)#network 10.10.10.0 0.0.0.3 area 0
+Branch_Network_R1(config-router)#network 10.10.10.12 0.0.0.3 area 0
+Branch_Network_R1(config-router)#network 10.10.10.16 0.0.0.3 area 0 
+Branch_Network_R1(config-router)#end
+Branch_Network_R1#wr
+Building configuration...
+*Dec 21 20:05:54.125: %SYS-5-CONFIG_I: Configured from console by console[OK]
+
+
+
+----------------------------------------------------------------------------------
+|					Switchs L3				 |
+----------------------------------------------------------------------------------
+Main_Campus_S1_L3:
+
+Main_Campus_S1_L3#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+Main_Campus_S1_L3(config)#vlan 10
+Main_Campus_S1_L3(config-vlan)#name ADMIN
+Main_Campus_S1_L3(config-vlan)#vlan 20
+Main_Campus_S1_L3(config-vlan)#name HR
+Main_Campus_S1_L3(config-vlan)#vlan 30
+Main_Campus_S1_L3(config-vlan)#name IT
+Main_Campus_S1_L3(config-vlan)#vlan 90
+Main_Campus_S1_L3(config-vlan)#name STAFF
+Main_Campus_S1_L3(config-vlan)#vlan 100
+Main_Campus_S1_L3(config-vlan)#name LAB
+Main_Campus_S1_L3(config-vlan)#end
+Main_Campus_S1_L3#wr
+Building configuration...
+Compressed configuration from 1282 bytes to 775 bytes[OK]
+Main_Campus_S1_L3#
+
+
+
+Main_Campus_S1_L3#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+
+
+Main_Campus_S1_L3(config)#ip routing
+
+
+Main_Campus_S1_L3(config)#interface vlan 10
+Main_Campus_S1_L3(config-if)#ip address 192.168.1.1 255.255.255.0
+Main_Campus_S1_L3(config-if)#exit
+Main_Campus_S1_L3(config)#interface vlan 20                   
+Main_Campus_S1_L3(config-if)#ip address 192.168.2.1 255.255.255.0
+Main_Campus_S1_L3(config-if)#exit
+Main_Campus_S1_L3(config)#interface vlan 30                   
+Main_Campus_S1_L3(config-if)#ip address 192.168.3.1 255.255.255.0
+Main_Campus_S1_L3(config-if)#exit
+Main_Campus_S1_L3(config)#end
+Main_Campus_S1_L3#wr
+Building configuration...
+Compressed configuration from 1483 bytes to 879 bytes[OK]
+
+Main_Campus_S1_L3(config)#interface vlan 10
+Main_Campus_S1_L3(config-if)#no shutdown      
+Main_Campus_S1_L3(config-if)#interface vlan 20
+Main_Campus_S1_L3(config-if)#no shutdown      
+Main_Campus_S1_L3(config-if)#interface vlan 30
+Main_Campus_S1_L3(config-if)#no shutdown      
+Main_Campus_S1_L3(config-if)#end
+Main_Campus_S1_L3#show ip interface brief 
+
+
+
+Main_Campus_S1_L3#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+Main_Campus_S1_L3(config)#interface ethernet 0/1
+Main_Campus_S1_L3(config-if)#switchport trunk encapsulation dot1q 
+Main_Campus_S1_L3(config-if)#switchport mode trunk                
+Main_Campus_S1_L3(config-if)#switchport trunk allowed vlan 10,20,30 
+Main_Campus_S1_L3(config-if)#exit
+Main_Campus_S1_L3(config)#
+
+
+
+Main_Campus_S1_L3#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+Main_Campus_S1_L3(config)#
+Main_Campus_S1_L3(config)#interface e0/0
+Main_Campus_S1_L3(config-if)# no switchport
+Main_Campus_S1_L3(config-if)# ip address 10.10.10.10 255.255.255.252
+Main_Campus_S1_L3(config-if)# no shutdown
+Main_Campus_S1_L3(config-if)#end
+Main_Campus_S1_L3#wr
+Building configuration...
+Compressed configuration from 1609 bytes to 958 bytes[OK]
+
+
+
+
+Main_Campus_S1_L3#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+Main_Campus_S1_L3(config)#router ospf 1
+Main_Campus_S1_L3(config-router)#router-id 1.1.1.1
+Main_Campus_S1_L3(config-router)#network 10.10.10.8 0.0.0.3 area 0
+Main_Campus_S1_L3(config-router)#network 192.168.1.0 0.0.0.255 area 0
+Main_Campus_S1_L3(config-router)#network 192.168.2.0 0.0.0.255 area 0 
+Main_Campus_S1_L3(config-router)#network 192.168.3.0 0.0.0.255 area 0 
+Main_Campus_S1_L3(config-router)#end
+Main_Campus_S1_L3#wr
+Building configuration...
+Compressed configuration from 1793 bytes to 1061 bytes[OK]
+Main_Campus_S1_L3#
+
+
+
+
+
+---------------------------------------------------------------------------------
+Branch_S1_L3:
+
+Branch_S1_L3#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+Branch_S1_L3(config)#vlan 10
+Branch_S1_L3(config-vlan)#name ADMIN
+Branch_S1_L3(config-vlan)#vlan 20
+Branch_S1_L3(config-vlan)#name HR
+Branch_S1_L3(config-vlan)#vlan 30
+Branch_S1_L3(config-vlan)#name IT
+Branch_S1_L3(config-vlan)#vlan 90
+Branch_S1_L3(config-vlan)#name STAFF
+Branch_S1_L3(config-vlan)#vlan 100
+Branch_S1_L3(config-vlan)#name LAB
+Branch_S1_L3(config-vlan)#end
+Branch_S1_L3#wr
+Building configuration...
+Compressed configuration from 1277 bytes to 773 bytes[OK]
+
+
+
+Branch_S1_L3#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+
+Branch_S1_L3(config)#ip routing
+
+Branch_S1_L3(config)#interface vlan 90                   
+Branch_S1_L3(config-if)#ip address 192.168.2.1 255.255.255.0
+Branch_S1_L3(config-if)#exit
+Branch_S1_L3(config)#interface vlan 100                   
+Branch_S1_L3(config-if)#ip address 192.168.3.1 255.255.255.0
+Branch_S1_L3(config-if)#exit
+Branch_S1_L3(config)#end
+Branch_S1_L3#wr
+Building configuration...
+Compressed configuration from 1412 bytes to 848 bytes[OK]
+
+
+Branch_S1_L3#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+Branch_S1_L3(config)#interface vlan 90
+Branch_S1_L3(config-if)#no shutdown      
+Branch_S1_L3(config-if)#interface vlan 100
+Branch_S1_L3(config-if)#no shutdown           
+Branch_S1_L3(config-if)#end
+Branch_S1_L3#wr
+Building configuration...
+Compressed configuration from 1392 bytes to 830 bytes[OK]
+
+
+
+
+Branch_S1_L3#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+Branch_S1_L3(config)#interface ethernet 0/1
+Branch_S1_L3(config-if)#switchport trunk encapsulation dot1q 
+Branch_S1_L3(config-if)#switchport mode trunk 
+Branch_S1_L3(config-if)#switchport trunk allowed vlan 100,90
+Branch_S1_L3(config-if)#exit
+Branch_S1_L3(config)#end
+Branch_S1_L3#wr
+Building configuration...
+Compressed configuration from 1491 bytes to 901 bytes[OK]
+
+
+
+
+Branch_S1_L3#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+Branch_S1_L3(config)#interface ethernet 0/2
+Branch_S1_L3(config-if)#switchport trunk encapsulation dot1q 
+Branch_S1_L3(config-if)#switchport mode trunk 
+Branch_S1_L3(config-if)#switchport trunk allowed vlan 100,90
+Branch_S1_L3(config-if)#exit
+Branch_S1_L3(config)#end
+Branch_S1_L3#wr
+Building configuration...
+Compressed configuration from 1590 bytes to 945 bytes[OK]
+
+
+
+Branch_S1_L3#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+Branch_S1_L3(config)#interface ethernet 0/0 
+Branch_S1_L3(config-if)#no switchport
+Branch_S1_L3(config-if)#ip address 10.10.10.14 255.255.255.252
+Branch_S1_L3(config-if)#no shutdown
+Branch_S1_L3(config-if)#end
+Branch_S1_L3#wr
+Building configuration...
+Compressed configuration from 1646 bytes to 978 bytes[OK]
+
+
+
+Branch_S1_L3#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+Branch_S1_L3(config)#router ospf 2
+Branch_S1_L3(config-router)#router-id 3.3.3.3
+Branch_S1_L3(config-router)#network 10.10.10.12 0.0.0.3 area 0
+Branch_S1_L3(config-router)#network 192.168.9.0 0.0.0.255 area 0
+Branch_S1_L3(config-router)#network 192.168.10.0 0.0.0.255 area 0 
+Branch_S1_L3(config-router)#end
+Branch_S1_L3#wr
+Building configuration...
+Compressed configuration from 1794 bytes to 1062 bytes[OK]
+
+
+
+----------------------------------------------------------------------------------
+|					Switchs L2				 |
+----------------------------------------------------------------------------------
+S1:
+
+S1#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+S1(config)#vlan 10
+S1(config-vlan)#name ADMIN
+S1(config-vlan)#vlan 20
+S1(config-vlan)#name HR
+S1(config-vlan)#vlan 30
+S1(config-vlan)#name IT
+S1(config-vlan)#vlan 90
+S1(config-vlan)#name STAFF
+S1(config-vlan)#vlan 100
+S1(config-vlan)#name LAB
+S1(config-vlan)#end
+S1#wr
+Building configuration...
+Compressed configuration from 1245 bytes to 749 bytes[OK]
+S1#
+
+S1(config)#interface ethernet 0/0 
+S1(config-if)#switchport trunk encapsulation dot1q 
+S1(config-if)#switchport mode trunk 
+S1(config-if)#switchport trunk allowed vlan 10,20,30
+S1(config-if)#exit
+S1(config)#end
+S1#wr
+Building configuration...
+Compressed configuration from 1346 bytes to 811 bytes[OK]
+S1#
+
+
+S1(config)#interface ethernet 0/1
+S1(config-if)#switchport mode access 
+S1(config-if)#switchport access vlan 10
+S1(config-if)#exit
+S1(config)#end
+S1#wr
+Building configuration...
+Compressed configuration from 1397 bytes to 841 bytes[OK]
+----------------------------------------------------------------------------------
+
+S2:
+
+
+S2#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+S2(config)#vlan 10
+S2(config-vlan)#name ADMIN
+S2(config-vlan)#vlan 20
+S2(config-vlan)#name HR
+S2(config-vlan)#vlan 30
+S2(config-vlan)#name IT
+S2(config-vlan)#vlan 90
+S2(config-vlan)#name STAFF
+S2(config-vlan)#vlan 100
+S2(config-vlan)#name LAB
+S2(config-vlan)#end
+S2#wr
+Building configuration...
+Compressed configuration from 1245 bytes to 749 bytes[OK]
+S2#
+
+S2#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+S2(config)#interface ethernet 0/2
+S2(config-if)#switchport trunk encapsulation dot1q 
+S2(config-if)#switchport mode trunk 
+S2(config-if)#switchport trunk allowed vlan 10,20,30
+S2(config-if)#exit
+S2(config)#end
+S2#wr
+Building configuration...
+Compressed configuration from 1346 bytes to 813 bytes[OK]
+S2#
+
+S2#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+S2(config)#interface ethernet 0/1
+S2(config-if)#switchport mode access 
+S2(config-if)#switchport access vlan 20
+S2(config-if)#exit
+S2(config)#end
+S2#wr
+Building configuration...
+Compressed configuration from 1397 bytes to 839 bytes[OK]
+S2#
+----------------------------------------------------------------------------------
+
+S3:
+
+S3#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+S3(config)#vlan 10
+S3(config-vlan)#name ADMIN
+S3(config-vlan)#vlan 20
+S3(config-vlan)#name HR
+S3(config-vlan)#vlan 30
+S3(config-vlan)#name IT
+S3(config-vlan)#vlan 90
+S3(config-vlan)#name STAFF
+S3(config-vlan)#vlan 100
+S3(config-vlan)#name LAB
+S3(config-vlan)#end
+S3#wr
+Building configuration...
+Compressed configuration from 1245 bytes to 748 bytes[OK]
+S3#
+
+
+S3#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+S3(config)#interface ethernet 0/0
+S3(config-if)#switchport trunk encapsulation dot1q 
+S3(config-if)#switchport mode trunk 
+S3(config-if)#switchport trunk allowed vlan 10,20,30
+S3(config-if)#exit
+S3(config)#end
+S3#wr
+Building configuration...
+Compressed configuration from 1346 bytes to 815 bytes[OK]
+
+
+S3#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+S3(config)#interface ethernet 0/1
+S3(config-if)#switchport mode access 
+S3(config-if)#switchport access vlan 30
+S3(config-if)#exit
+S3(config)#end
+S3#wr
+Building configuration...
+Compressed configuration from 1397 bytes to 839 bytes[OK]
+S3#
+----------------------------------------------------------------------------------
+
+Branch_S1_L2:
+
+Branch_S1_L2#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+Branch_S1_L2(config)#vlan 10
+Branch_S1_L2(config-vlan)#name ADMIN
+Branch_S1_L2(config-vlan)#vlan 20
+Branch_S1_L2(config-vlan)#name HR
+Branch_S1_L2(config-vlan)#vlan 30
+Branch_S1_L2(config-vlan)#name IT
+Branch_S1_L2(config-vlan)#vlan 90
+Branch_S1_L2(config-vlan)#name STAFF
+Branch_S1_L2(config-vlan)#vlan 100
+Branch_S1_L2(config-vlan)#name LAB
+Branch_S1_L2(config-vlan)#end
+Branch_S1_L2#wr
+Building configuration...
+Compressed configuration from 1255 bytes to 759 bytes[OK]
+
+
+
+
+Branch_S1_L2#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+Branch_S1_L2(config)#interface ethernet 0/1
+Branch_S1_L2(config-if)#switchport mode access 
+Branch_S1_L2(config-if)#switchport access vlan 100
+Branch_S1_L2(config-if)#exit
+Branch_S1_L2(config)#end
+Branch_S1_L2#wr
+Building configuration...
+Compressed configuration from 1307 bytes to 790 bytes[OK]
+
+
+
+Branch_S1_L2#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+Branch_S1_L2(config)#interface ethernet 0/0
+Branch_S1_L2(config-if)#switchport trunk encapsulation dot1q 
+Branch_S1_L2(config-if)#switchport mode trunk 
+Branch_S1_L2(config-if)#switchport trunk allowed vlan 100,90
+Branch_S1_L2(config-if)#exit
+Branch_S1_L2(config)#end
+Branch_S1_L2#wr
+Building configuration...
+Compressed configuration from 1406 bytes to 853 bytes[OK]
+----------------------------------------------------------------------------------
+
+Branch_S2_L2:
+
+
+
+Branch_S2_L2#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+Branch_S2_L2(config)#vlan 10
+Branch_S2_L2(config-vlan)#name ADMIN
+Branch_S2_L2(config-vlan)#vlan 20
+Branch_S2_L2(config-vlan)#name HR
+Branch_S2_L2(config-vlan)#vlan 30
+Branch_S2_L2(config-vlan)#name IT
+Branch_S2_L2(config-vlan)#vlan 90
+Branch_S2_L2(config-vlan)#name STAFF
+Branch_S2_L2(config-vlan)#vlan 100
+Branch_S2_L2(config-vlan)#name LAB
+Branch_S2_L2(config-vlan)#end
+Branch_S2_L2#wr
+Building configuration...
+Compressed configuration from 1255 bytes to 756 bytes[OK]
+
+
+
+
+
+Branch_S2_L2(config)#interface ethernet 0/1
+Branch_S2_L2(config-if)#switchport mode access 
+Branch_S2_L2(config-if)#switchport access vlan 90
+Branch_S2_L2(config-if)#exit
+Branch_S2_L2(config)#end
+Branch_S2_L2#wr
+Building configuration...
+Compressed configuration from 1306 bytes to 791 bytes[OK]
+
+
+
+Branch_S2_L2#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+Branch_S2_L2(config)#interface ethernet 0/0
+Branch_S2_L2(config-if)#switchport trunk encapsulation dot1q 
+Branch_S2_L2(config-if)#switchport mode trunk 
+Branch_S2_L2(config-if)#switchport trunk allowed vlan 100,90
+Branch_S2_L2(config-if)#exit
+Branch_S2_L2(config)#end
+Branch_S2_L2#wr
+Building configuration...
+Compressed configuration from 1405 bytes to 850 bytes[OK]
+
+
+----------------------------------------------------------------------------------
+|					VPC				 	 |
+----------------------------------------------------------------------------------
+
+VPC_1> ip 192.168.1.2/24 192.168.1.1
+Checking for duplicate address...
+VPC_1 : 192.168.1.2 255.255.255.0 gateway 192.168.1.1
+----------------------------------------------------------------------------------
+VPC_2> ip 192.168.2.2/24 192.168.2.1
+Checking for duplicate address...
+VPC_2 : 192.168.2.2 255.255.255.0 gateway 192.168.2.1
+----------------------------------------------------------------------------------
+Web_server> ip 192.168.3.2/24 192.168.3.1
+Checking for duplicate address...
+Web_server : 192.168.3.2 255.255.255.0 gateway 192.168.3.1
+----------------------------------------------------------------------------------
+STAFF> ip 192.168.9.2/24 192.168.9.1
+Checking for duplicate address...
+STAFF : 192.168.9.2 255.255.255.0 gateway 192.168.9.1
+----------------------------------------------------------------------------------
+LAB> ip 192.168.10.2/24 192.168.10.1
+Checking for duplicate address...
+LAB : 192.168.10.2 255.255.255.0 gateway 192.168.10.1
