@@ -1,0 +1,2531 @@
+				Bank System Network Design
+-----------------------------------------------------------------------------------------
+|					Routers						|
+-----------------------------------------------------------------------------------------
+
+R1_FLOOR_1:
+
+------------------------------------------------
+Basic Configuration:
+
+R1_FLOOR_1#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+R1_FLOOR_1(config)#enable secret Cisco
+R1_FLOOR_1(config)#
+R1_FLOOR_1(config)#line console 0
+R1_FLOOR_1(config-line)#password Cisco
+R1_FLOOR_1(config-line)#login
+R1_FLOOR_1(config-line)#exit
+R1_FLOOR_1(config)#
+R1_FLOOR_1(config)#line vty 0 4
+R1_FLOOR_1(config-line)#password Cisco
+R1_FLOOR_1(config-line)#login
+R1_FLOOR_1(config-line)#exit
+R1_FLOOR_1(config)#
+R1_FLOOR_1(config)#service password-encryption
+R1_FLOOR_1(config)#
+R1_FLOOR_1(config)#banner motd # UNAUTHORIZED ACCESS IS PROHIBITED #
+R1_FLOOR_1(config)#end
+R1_FLOOR_1#copy running-config startup-config
+Destination filename [startup-config]? 
+Building configuration...
+Configured from console by console[OK]
+------------------------------------------------
+
+Interfaces:
+
+R1_FLOOR_1#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+R1_FLOOR_1(config)#interface GigabitEthernet 0/0
+R1_FLOOR_1(config-if)#ip address 10.10.10.1 255.255.255.252
+R1_FLOOR_1(config-if)#no shutdown
+R1_FLOOR_1(config-if)#exit
+R1_FLOOR_1(config)#interface GigabitEthernet 0/1
+R1_FLOOR_1(config-if)#ip address 10.10.10.5 255.255.255.252
+R1_FLOOR_1(config-if)#no shutdown
+R1_FLOOR_1(config-if)#exit
+R1_FLOOR_1(config)#interface GigabitEthernet 0/2
+R1_FLOOR_1(config-if)#ip address 10.10.10.17 255.255.255.252
+R1_FLOOR_1(config-if)#no shutdown
+R1_FLOOR_1(config-if)#exit
+R1_FLOOR_1(config)#interface GigabitEthernet 0/3
+R1_FLOOR_1(config-if)#ip address 10.10.10.29 255.255.255.252
+R1_FLOOR_1(config-if)#no shutdown
+R1_FLOOR_1(config-if)#exit
+R1_FLOOR_1(config)#interface GigabitEthernet 0/4
+R1_FLOOR_1(config-if)#ip address 10.10.10.33 255.255.255.252
+R1_FLOOR_1(config-if)#no shutdown
+R1_FLOOR_1(config-if)#exit
+R1_FLOOR_1(config)#end
+R1_FLOOR_1#copy running-config startup-config
+Destination filename [startup-config]? 
+Building configuration...
+Configured from console by console[OK]
+
+OSPF:
+
+R1_FLOOR_1#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+R1_FLOOR_1(config)#router ospf 1
+R1_FLOOR_1(config-router)#router-id 1.1.1.1
+R1_FLOOR_1(config-router)#network 10.10.10.0 0.0.0.3 area 0
+R1_FLOOR_1(config-router)#network 10.10.10.4 0.0.0.3 area 0
+R1_FLOOR_1(config-router)#network 10.10.10.16 0.0.0.3 area 0 
+R1_FLOOR_1(config-router)#network 10.10.10.28 0.0.0.3 area 0 
+R1_FLOOR_1(config-router)#network 10.10.10.32 0.0.0.3 area 0 
+R1_FLOOR_1(config-router)#end
+R1_FLOOR_1#copy running-config startup-config
+Destination filename [startup-config]? 
+Building configuration...
+[OK]
+
+=========================================================================================
+R1_FLOOR_2:
+
+
+------------------------------------------------
+Basic Configuration:
+
+R2_FLOOR_2#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+R2_FLOOR_2(config)#enable secret Cisco
+R2_FLOOR_2(config)#
+R2_FLOOR_2(config)#line console 0
+R2_FLOOR_2(config-line)#password Cisco
+R2_FLOOR_2(config-line)#login
+R2_FLOOR_2(config-line)#exit
+R2_FLOOR_2(config)#
+R2_FLOOR_2(config)#line vty 0 4
+R2_FLOOR_2(config-line)#password Cisco
+R2_FLOOR_2(config-line)#login
+R2_FLOOR_2(config-line)#exit
+R2_FLOOR_2(config)#
+R2_FLOOR_2(config)#service password-encryption
+R2_FLOOR_2(config)#
+R2_FLOOR_2(config)#banner motd # UNAUTHORIZED ACCESS IS PROHIBITED #
+R2_FLOOR_2(config)#end
+R2_FLOOR_2#copy running-config startup-config
+Destination filename [startup-config]? 
+*Dec 24 21:52:20.147: %SYS-5-CONFIG_I: Configured from console by console
+
+Building configuration...
+[OK]
+
+------------------------------------------------
+
+Interfaces:
+
+R2_FLOOR_2#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+R2_FLOOR_2(config)#interface GigabitEthernet 0/0
+R2_FLOOR_2(config-if)#ip address 10.10.10.9 255.255.255.252
+R2_FLOOR_2(config-if)#no shutdown
+R2_FLOOR_2(config-if)#exit
+R2_FLOOR_2(config)#interface GigabitEthernet 0/1
+R2_FLOOR_2(config-if)#ip address 10.10.10.13 255.255.255.252
+R2_FLOOR_2(config-if)#no shutdown
+R2_FLOOR_2(config-if)#exit
+R2_FLOOR_2(config)#interface GigabitEthernet 0/2
+R2_FLOOR_2(config-if)#ip address 10.10.10.18 255.255.255.252
+R2_FLOOR_2(config-if)#no shutdown
+R2_FLOOR_2(config-if)#exit
+R2_FLOOR_2(config)#interface GigabitEthernet 0/3
+R2_FLOOR_2(config-if)#ip address 10.10.10.22 255.255.255.252
+R2_FLOOR_2(config-if)#no shutdown
+R2_FLOOR_2(config-if)#exit
+R2_FLOOR_2(config)#interface GigabitEthernet 0/4
+R2_FLOOR_2(config-if)#ip address 10.10.10.35 255.255.255.252
+Bad mask /30 for address 10.10.10.35
+R2_FLOOR_2(config-if)#no shutdown
+R2_FLOOR_2(config-if)#exit
+R2_FLOOR_2(config)#end
+R2_FLOOR_2#copy running-config startup-config
+
+OSPF:
+
+R2_FLOOR_2#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+R2_FLOOR_2(config)#router ospf 2
+R2_FLOOR_2(config-router)#router-id 2.2.2.2
+R2_FLOOR_2(config-router)#network 10.10.10.8 0.0.0.3 area 0
+R2_FLOOR_2(config-router)#network 10.10.10.12 0.0.0.3 area 0
+R2_FLOOR_2(config-router)#network 10.10.10.16 0.0.0.3 area 0 
+R2_FLOOR_2(config-router)#network 10.10.10.20 0.0.0.3 area 0 
+R2_FLOOR_2(config-router)#network 10.10.10.24 0.0.0.3 area 0 
+R2_FLOOR_2(config-router)#end
+R2_FLOOR_2#copy running-config startup-config
+Destination filename [startup-config]? 
+Building configuration...
+[OK]
+
+=========================================================================================
+R1_FLOOR_3:
+
+------------------------------------------------
+Basic Configuration:
+R3_FLOOR_3#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+R3_FLOOR_3(config)#enable secret Cisco
+R3_FLOOR_3(config)#
+R3_FLOOR_3(config)#line console 0
+R3_FLOOR_3(config-line)#password Cisco
+R3_FLOOR_3(config-line)#login
+R3_FLOOR_3(config-line)#exit
+R3_FLOOR_3(config)#
+R3_FLOOR_3(config)#line vty 0 4
+R3_FLOOR_3(config-line)#password Cisco
+R3_FLOOR_3(config-line)#login
+R3_FLOOR_3(config-line)#exit
+R3_FLOOR_3(config)#
+R3_FLOOR_3(config)#service password-encryption
+R3_FLOOR_3(config)#
+R3_FLOOR_3(config)#banner motd # UNAUTHORIZED ACCESS IS PROHIBITED #
+R3_FLOOR_3(config)#end
+R3_FLOOR_3#copy running-config startup-config
+Destination filename [startup-config]? 
+Building configuration...
+
+*Dec 24 22:16:36.135: %SYS-5-CONFIG_I: Configured from console by console[OK]
+
+------------------------------------------------
+
+Interfaces:
+
+R3_FLOOR_3#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+R3_FLOOR_3(config)#interface GigabitEthernet 0/0
+R3_FLOOR_3(config-if)#ip address 10.10.10.41 255.255.255.252
+R3_FLOOR_3(config-if)#no shutdown
+R3_FLOOR_3(config-if)#exit
+R3_FLOOR_3(config)#interface GigabitEthernet 0/1
+R3_FLOOR_3(config-if)#ip address 10.10.10.45 255.255.255.252
+R3_FLOOR_3(config-if)#no shutdown
+R3_FLOOR_3(config-if)#exit
+R3_FLOOR_3(config)#interface GigabitEthernet 0/2
+R3_FLOOR_3(config-if)#ip address 10.10.10.37 255.255.255.252
+R3_FLOOR_3(config-if)#no shutdown
+R3_FLOOR_3(config-if)#exit
+R3_FLOOR_3(config)#interface GigabitEthernet 0/3
+R3_FLOOR_3(config-if)#ip address 10.10.10.21 255.255.255.252
+R3_FLOOR_3(config-if)#no shutdown
+R3_FLOOR_3(config-if)#exit
+R3_FLOOR_3(config)#interface GigabitEthernet 0/4
+R3_FLOOR_3(config-if)#ip address 10.10.10.34 255.255.255.252
+R3_FLOOR_3(config-if)#no shutdown
+R3_FLOOR_3(config-if)#exit
+R3_FLOOR_3(config)#end
+R3_FLOOR_3#copy running-config startup-config
+Destination filename [startup-config]? 
+Building configuration...
+Configured from console by console[OK]
+
+OSPF:
+
+R3_FLOOR_3#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+R3_FLOOR_3(config)#router ospf 3
+R3_FLOOR_3(config-router)#router-id 3.3.3.3
+R3_FLOOR_3(config-router)#network 10.10.10.28 0.0.0.3 area 0
+R3_FLOOR_3(config-router)#network 10.10.10.32 0.0.0.3 area 0
+R3_FLOOR_3(config-router)#network 10.10.10.36 0.0.0.3 area 0 
+R3_FLOOR_3(config-router)#network 10.10.10.40 0.0.0.3 area 0
+R3_FLOOR_3(config-router)#network 10.10.10.44 0.0.0.3 area 0
+R3_FLOOR_3(config-router)#end
+R3_FLOOR_3#copy running-config startup-config
+Destination filename [startup-config]? 
+Building configuration...
+Configured from console by console[OK]
+
+=========================================================================================
+R1_FLOOR_4:
+
+------------------------------------------------
+Basic Configuration:
+
+R4_FLOOR_4#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+R4_FLOOR_4(config)#enable secret Cisco
+R4_FLOOR_4(config)#
+R4_FLOOR_4(config)#line console 0
+R4_FLOOR_4(config-line)#password Cisco
+R4_FLOOR_4(config-line)#login
+R4_FLOOR_4(config-line)#exit
+R4_FLOOR_4(config)#
+R4_FLOOR_4(config)#line vty 0 4
+R4_FLOOR_4(config-line)#password Cisco
+R4_FLOOR_4(config-line)#login
+R4_FLOOR_4(config-line)#exit
+R4_FLOOR_4(config)#
+R4_FLOOR_4(config)#service password-encryption
+R4_FLOOR_4(config)#
+R4_FLOOR_4(config)#banner motd # UNAUTHORIZED ACCESS IS PROHIBITED #
+R4_FLOOR_4(config)#end
+R4_FLOOR_4#copy running-config startup-config
+Destination filename [startup-config]? 
+Building configuration...
+[OK]
+------------------------------------------------
+
+
+Interfaces:
+
+R4_FLOOR_4#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+R4_FLOOR_4(config)#interface GigabitEthernet 0/0
+R4_FLOOR_4(config-if)#ip address 10.10.10.49 255.255.255.252
+R4_FLOOR_4(config-if)#no shutdown
+R4_FLOOR_4(config-if)#exit
+R4_FLOOR_4(config)#interface GigabitEthernet 0/1
+R4_FLOOR_4(config-if)#ip address 10.10.10.53 255.255.255.252
+R4_FLOOR_4(config-if)#no shutdown
+R4_FLOOR_4(config-if)#exit
+R4_FLOOR_4(config)#interface GigabitEthernet 0/2
+R4_FLOOR_4(config-if)#ip address 10.10.10.38 255.255.255.252
+R4_FLOOR_4(config-if)#no shutdown
+R4_FLOOR_4(config-if)#exit
+R4_FLOOR_4(config)#interface GigabitEthernet 0/3
+R4_FLOOR_4(config-if)#ip address 10.10.10.30 255.255.255.252
+R4_FLOOR_4(config-if)#no shutdown
+R4_FLOOR_4(config-if)#exit
+R4_FLOOR_4(config)#interface GigabitEthernet 0/4
+R4_FLOOR_4(config-if)#ip address 10.10.10.26 255.255.255.252
+R4_FLOOR_4(config-if)#no shutdown
+R4_FLOOR_4(config-if)#exit
+R4_FLOOR_4(config)#end
+R4_FLOOR_4#copy running-config startup-config
+Destination filename [startup-config]? 
+Building configuration...
+Configured from console by console[OK]
+
+OSPF:
+
+R4_FLOOR_4#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+R4_FLOOR_4(config)#router ospf 4
+R4_FLOOR_4(config-router)#router-id 4.4.4.4
+R4_FLOOR_4(config-router)#network 10.10.10.20 0.0.0.3 area 0
+R4_FLOOR_4(config-router)#network 10.10.10.24 0.0.0.3 area 0
+R4_FLOOR_4(config-router)#network 10.10.10.36 0.0.0.3 area 0 
+R4_FLOOR_4(config-router)#network 10.10.10.48 0.0.0.3 area 0
+R4_FLOOR_4(config-router)#network 10.10.10.52 0.0.0.3 area 0
+R4_FLOOR_4(config-router)#end
+R4_FLOOR_4#copy running-config startup-config
+Destination filename [startup-config]? 
+Building configuration...
+[OK]
+
+-----------------------------------------------------------------------------------------
+|					Switch L3					|
+-----------------------------------------------------------------------------------------
+
+
+Floor_L3_S1:
+
+------------------------------------------------
+Basic Configuration
+
+Floor_L3_S1#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+Floor_L3_S1(config)#enable secret Cisco
+Floor_L3_S1(config)#
+Floor_L3_S1(config)#line console 0
+Floor_L3_S1(config-line)#password Cisco
+Floor_L3_S1(config-line)#login
+Floor_L3_S1(config-line)#exit
+Floor_L3_S1(config)#
+Floor_L3_S1(config)#line vty 0 4
+Floor_L3_S1(config-line)#password Cisco
+Floor_L3_S1(config-line)#login
+Floor_L3_S1(config-line)#exit
+Floor_L3_S1(config)#
+Floor_L3_S1(config)#service password-encryption
+Floor_L3_S1(config)#
+Floor_L3_S1(config)#banner motd # UNAUTHORIZED ACCESS IS PROHIBITED #
+Floor_L3_S1(config)#end
+Floor_L3_S1#copy running-config startup-config
+Destination filename [startup-config]? 
+*Dec 24 02:37:11.628: %SYS-5-CONFIG_I: Configured from console by console
+
+Building configuration...
+Compressed configuration from 1427 bytes to 914 bytes[OK]
+
+--------------------------------------------------
+
+Interfaces:
+
+Floor_L3_S1#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+Floor_L3_S1(config)#ip routing
+Floor_L3_S1(config)#interface ethernet 0/0
+Floor_L3_S1(config-if)#no switchport
+Floor_L3_S1(config-if)#ip address 10.10.10.2 255.255.255.252
+Floor_L3_S1(config-if)#no shutdown
+Floor_L3_S1(config-if)#exit
+Floor_L3_S1(config)#interface ethernet 0/1
+Floor_L3_S1(config-if)#no switchport
+Floor_L3_S1(config-if)#ip address 10.10.10.10 255.255.255.252
+Floor_L3_S1(config-if)#no shutdown
+Floor_L3_S1(config-if)#exit
+Floor_L3_S1(config)#end
+Floor_L3_S1#copy running-config startup-config
+Destination filename [startup-config]? 
+Building configuration...
+Compressed configuration from 1536 bytes to 981 bytes[OK]
+
+
+
+VLANs:
+
+
+Floor_L3_S1#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+Floor_L3_S1(config)#vlan 10
+Floor_L3_S1(config-vlan)#name Managment
+Floor_L3_S1(config-vlan)#vlan 20 
+Floor_L3_S1(config-vlan)#name Research
+Floor_L3_S1(config-vlan)#vlan 30
+Floor_L3_S1(config-vlan)#name HR
+Floor_L3_S1(config-vlan)#vlan 40
+Floor_L3_S1(config-vlan)#name Marketing 
+Floor_L3_S1(config-vlan)#vlan 50
+Floor_L3_S1(config-vlan)#name Accounts
+Floor_L3_S1(config-vlan)#vlan 60
+Floor_L3_S1(config-vlan)#name Finance
+Floor_L3_S1(config-vlan)#vlan 70
+Floor_L3_S1(config-vlan)#name Logistics
+Floor_L3_S1(config-vlan)#vlan 80
+Floor_L3_S1(config-vlan)#name Customer
+Floor_L3_S1(config-vlan)#vlan 90
+Floor_L3_S1(config-vlan)#name Guest
+Floor_L3_S1(config-vlan)#vlan 100
+Floor_L3_S1(config-vlan)#name Admin
+Floor_L3_S1(config-vlan)#vlan 110
+Floor_L3_S1(config-vlan)#name ICT
+Floor_L3_S1(config-vlan)#vlan 120
+Floor_L3_S1(config-vlan)#name SERVER_ROOM
+Floor_L3_S1(config-vlan)#end
+Floor_L3_S1#copy running-config startup-config
+Destination filename [startup-config]? 
+Building configuration...
+Compressed configuration from 1536 bytes to 978 bytes[OK]
+
+
+SVI:
+
+Floor_L3_S1#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+Floor_L3_S1(config)#interface vlan 10
+Floor_L3_S1(config-if)# ip address 192.168.10.1 255.255.255.192
+Floor_L3_S1(config-if)# no shutdown
+Floor_L3_S1(config-if)#
+Floor_L3_S1(config-if)#interface vlan 20
+Floor_L3_S1(config-if)# ip address 192.168.10.65 255.255.255.192
+Floor_L3_S1(config-if)# no shutdown
+Floor_L3_S1(config-if)#
+Floor_L3_S1(config-if)#interface vlan 30
+Floor_L3_S1(config-if)# ip address 192.168.10.129 255.255.255.192
+Floor_L3_S1(config-if)# no shutdown
+Floor_L3_S1(config-if)#end
+Floor_L3_S1#copy running-config startup-config
+Destination filename [startup-config]? 
+Building configuration...
+Compressed configuration from 1719 bytes to 1069 bytes[OK]
+
+
+Trunk:
+
+Floor_L3_S1#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+Floor_L3_S1(config)#interface ethernet 0/2
+Floor_L3_S1(config-if)#switchport trunk encapsulation dot1q
+Floor_L3_S1(config-if)# switchport mode trunk
+Floor_L3_S1(config-if)# switchport trunk allowed vlan 10
+Floor_L3_S1(config-if)#
+Floor_L3_S1(config-if)#interface ethernet 0/3
+Floor_L3_S1(config-if)#switchport trunk encapsulation dot1q
+Floor_L3_S1(config-if)# switchport mode trunk
+Floor_L3_S1(config-if)# switchport trunk allowed vlan 20
+Floor_L3_S1(config-if)#
+Floor_L3_S1(config-if)#interface ethernet 1/0
+Floor_L3_S1(config-if)#switchport trunk encapsulation dot1q
+Floor_L3_S1(config-if)# switchport mode trunk
+Floor_L3_S1(config-if)# switchport trunk allowed vlan 30
+Floor_L3_S1(config-if)#
+Floor_L3_S1(config-if)#interface ethernet 1/1
+Floor_L3_S1(config-if)#switchport trunk encapsulation dot1q
+Floor_L3_S1(config-if)# switchport mode trunk
+Floor_L3_S1(config-if)# switchport trunk allowed vlan 40
+Floor_L3_S1(config-if)#
+Floor_L3_S1(config-if)#interface ethernet 1/2
+Floor_L3_S1(config-if)#switchport trunk encapsulation dot1q
+Floor_L3_S1(config-if)# switchport mode trunk
+Floor_L3_S1(config-if)# switchport trunk allowed vlan 50
+Floor_L3_S1(config-if)#
+Floor_L3_S1(config-if)#interface ethernet 1/3
+Floor_L3_S1(config-if)#switchport trunk encapsulation dot1q
+Floor_L3_S1(config-if)# switchport mode trunk
+Floor_L3_S1(config-if)# switchport trunk allowed vlan 60
+Floor_L3_S1(config-if)#
+Floor_L3_S1(config-if)#end
+Floor_L3_S1#copy running-config startup-config
+Destination filename [startup-config]? 
+Building configuration...
+Compressed configuration from 2289 bytes to 1305 bytes[OK]
+
+OSPF:
+
+Floor_L3_S1#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+Floor_L3_S1(config)#router ospf 10
+Floor_L3_S1(config-router)#router-id 10.10.10.10
+Floor_L3_S1(config-router)#network 10.10.10.0 0.0.0.3 area 0
+Floor_L3_S1(config-router)#network 10.10.10.8 0.0.0.3 area 0
+Floor_L3_S1(config-router)#network 192.168.10.0 0.0.0.63 area 0
+Floor_L3_S1(config-router)#network 192.168.10.64 0.0.0.63 area 0
+Floor_L3_S1(config-router)#network 192.168.10.128 0.0.0.63 area 0 
+Floor_L3_S1(config-router)#end
+Floor_L3_S1#copy running-config startup-config
+Destination filename [startup-config]? 
+Building configuration...
+Compressed configuration from 2516 bytes to 1417 bytes[OK]
+
+DHCP:
+
+Floor_L3_S1#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+Floor_L3_S1(config)#ip dhcp excluded-address 192.168.10.1
+Floor_L3_S1(config)#ip dhcp excluded-address 192.168.10.65
+Floor_L3_S1(config)#ip dhcp excluded-address 192.168.10.129
+Floor_L3_S1(config)#
+Floor_L3_S1(config)#ip dhcp excluded-address 192.168.10.193
+Floor_L3_S1(config)#ip dhcp excluded-address 192.168.11.1
+Floor_L3_S1(config)#ip dhcp excluded-address 192.168.11.65
+Floor_L3_S1(config)#
+Floor_L3_S1(config)#ip dhcp pool VLAN10
+Floor_L3_S1(dhcp-config)# network 192.168.10.0 255.255.255.192
+Floor_L3_S1(dhcp-config)# default-router 192.168.10.1
+Floor_L3_S1(dhcp-config)# dns-server 8.8.8.8
+Floor_L3_S1(dhcp-config)#
+Floor_L3_S1(dhcp-config)#ip dhcp pool VLAN20
+Floor_L3_S1(dhcp-config)# network 192.168.10.64 255.255.255.192
+Floor_L3_S1(dhcp-config)# default-router 192.168.10.65
+Floor_L3_S1(dhcp-config)# dns-server 8.8.8.8
+Floor_L3_S1(dhcp-config)#
+Floor_L3_S1(dhcp-config)#ip dhcp pool VLAN30
+Floor_L3_S1(dhcp-config)# network 192.168.10.128 255.255.255.192
+Floor_L3_S1(dhcp-config)# default-router 192.168.10.129
+Floor_L3_S1(dhcp-config)# dns-server 8.8.8.8
+Floor_L3_S1(dhcp-config)#
+Floor_L3_S1(dhcp-config)#
+Floor_L3_S1(dhcp-config)#ip dhcp pool VLAN40
+Floor_L3_S1(dhcp-config)# network 192.168.10.192 255.255.255.192
+Floor_L3_S1(dhcp-config)# default-router 192.168.10.193
+Floor_L3_S1(dhcp-config)# dns-server 8.8.8.8
+Floor_L3_S1(dhcp-config)#
+Floor_L3_S1(dhcp-config)#ip dhcp pool VLAN50
+Floor_L3_S1(dhcp-config)# network 192.168.11.0 255.255.255.192
+Floor_L3_S1(dhcp-config)# default-router 192.168.11.1
+Floor_L3_S1(dhcp-config)# dns-server 8.8.8.8
+Floor_L3_S1(dhcp-config)#
+Floor_L3_S1(dhcp-config)#ip dhcp pool VLAN60
+Floor_L3_S1(dhcp-config)# network 192.168.11.64 255.255.255.192
+Floor_L3_S1(dhcp-config)# default-router 192.168.11.65
+Floor_L3_S1(dhcp-config)# dns-server 8.8.8.8
+Floor_L3_S1(dhcp-config)#end
+Floor_L3_S1#copy running-config startup-config
+Destination filename [startup-config]? 
+Building configuration...
+Compressed configuration from 3428 bytes to 1794 bytes[OK]
+
+
+=========================================================================================
+Floor_L3_S2:
+
+
+------------------------------------------------
+Basic Configuration
+
+Floor_L3_S2#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+Floor_L3_S2(config)#enable secret Cisco
+Floor_L3_S2(config)#
+Floor_L3_S2(config)#line console 0
+Floor_L3_S2(config-line)#password Cisco
+Floor_L3_S2(config-line)#login
+Floor_L3_S2(config-line)#exit
+Floor_L3_S2(config)#
+Floor_L3_S2(config)#line vty 0 4
+Floor_L3_S2(config-line)#password Cisco
+Floor_L3_S2(config-line)#login
+Floor_L3_S2(config-line)#exit
+Floor_L3_S2(config)#
+Floor_L3_S2(config)#service password-encryption
+Floor_L3_S2(config)#
+Floor_L3_S2(config)#banner motd # UNAUTHORIZED ACCESS IS PROHIBITED #
+Floor_L3_S2(config)#end
+Floor_L3_S2#copy running-config startup-config
+Destination filename [startup-config]? 
+Building configuration...
+Compressed configuration from 1427 bytes to 913 bytes[OK]
+
+------------------------------------------------
+
+Interfaces:
+
+Floor_L3_S2#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+Floor_L3_S2(config)#ip routing
+Floor_L3_S2(config)#interface ethernet 0/0
+Floor_L3_S2(config-if)#no switchport
+Floor_L3_S2(config-if)#ip address 10.10.10.6 255.255.255.252
+Floor_L3_S2(config-if)#no shutdown
+Floor_L3_S2(config-if)#exit
+Floor_L3_S2(config)#interface ethernet 0/1
+Floor_L3_S2(config-if)#no switchport
+Floor_L3_S2(config-if)#ip address 10.10.10.14 255.255.255.252
+Floor_L3_S2(config-if)#no shutdown
+Floor_L3_S2(config-if)#exit
+Floor_L3_S2(config)#end
+Floor_L3_S2#copy running-config startup-config
+Destination filename [startup-config]? 
+Building configuration...
+Compressed configuration from 1536 bytes to 977 bytes[OK]
+
+
+VLANs:
+
+Floor_L3_S2#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+Floor_L3_S2(config)#vlan 10
+Floor_L3_S2(config-vlan)#name Managment
+Floor_L3_S2(config-vlan)#vlan 20 
+Floor_L3_S2(config-vlan)#name Research
+Floor_L3_S2(config-vlan)#vlan 30
+Floor_L3_S2(config-vlan)#name HR
+Floor_L3_S2(config-vlan)#vlan 40
+Floor_L3_S2(config-vlan)#name Marketing 
+Floor_L3_S2(config-vlan)#vlan 50
+Floor_L3_S2(config-vlan)#name Accounts
+Floor_L3_S2(config-vlan)#vlan 60
+Floor_L3_S2(config-vlan)#name Finance
+Floor_L3_S2(config-vlan)#vlan 70
+Floor_L3_S2(config-vlan)#name Logistics
+Floor_L3_S2(config-vlan)#vlan 80
+Floor_L3_S2(config-vlan)#name Customer
+Floor_L3_S2(config-vlan)#vlan 90
+Floor_L3_S2(config-vlan)#name Guest
+Floor_L3_S2(config-vlan)#vlan 100
+Floor_L3_S2(config-vlan)#name Admin
+Floor_L3_S2(config-vlan)#vlan 110
+Floor_L3_S2(config-vlan)#name ICT
+Floor_L3_S2(config-vlan)#vlan 120
+Floor_L3_S2(config-vlan)#name SERVER_ROOM
+Floor_L3_S2(config-vlan)#end
+Floor_L3_S2#copy running-config startup-config
+Destination filename [startup-config]? 
+Building configuration...
+Compressed configuration from 1536 bytes to 975 bytes[OK]
+
+SVI:
+
+Floor_L3_S2#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+Floor_L3_S2(config)#interface vlan 40
+Floor_L3_S2(config-if)# ip address 192.168.10.193 255.255.255.192
+Floor_L3_S2(config-if)# no shutdown
+Floor_L3_S2(config-if)#
+Floor_L3_S2(config-if)#interface vlan 50
+Floor_L3_S2(config-if)# ip address 192.168.11.1 255.255.255.192
+Floor_L3_S2(config-if)# no shutdown
+Floor_L3_S2(config-if)#
+Floor_L3_S2(config-if)#interface vlan 60
+Floor_L3_S2(config-if)# ip address 192.168.11.65 255.255.255.192
+Floor_L3_S2(config-if)# no shutdown
+Floor_L3_S2(config-if)#end
+Floor_L3_S2#copy running-config startup-config
+Destination filename [startup-config]? 
+Building configuration...
+Compressed configuration from 1719 bytes to 1062 bytes[OK]
+
+
+Trunk:
+
+Floor_L3_S2#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+Floor_L3_S2(config)#interface ethernet 0/2
+Floor_L3_S2(config-if)#switchport trunk encapsulation dot1q
+Floor_L3_S2(config-if)# switchport mode trunk
+Floor_L3_S2(config-if)# switchport trunk allowed vlan 10
+Floor_L3_S2(config-if)#
+Floor_L3_S2(config-if)#interface ethernet 0/3
+Floor_L3_S2(config-if)#switchport trunk encapsulation dot1q
+Floor_L3_S2(config-if)# switchport mode trunk
+Floor_L3_S2(config-if)# switchport trunk allowed vlan 20
+Floor_L3_S2(config-if)#
+Floor_L3_S2(config-if)#interface ethernet 1/0
+Floor_L3_S2(config-if)#switchport trunk encapsulation dot1q
+Floor_L3_S2(config-if)# switchport mode trunk
+Floor_L3_S2(config-if)# switchport trunk allowed vlan 30
+Floor_L3_S2(config-if)#
+Floor_L3_S2(config-if)#interface ethernet 1/1
+Floor_L3_S2(config-if)#switchport trunk encapsulation dot1q
+Floor_L3_S2(config-if)# switchport mode trunk
+Floor_L3_S2(config-if)# switchport trunk allowed vlan 40
+Floor_L3_S2(config-if)#
+Floor_L3_S2(config-if)#interface ethernet 1/2
+Floor_L3_S2(config-if)#switchport trunk encapsulation dot1q
+Floor_L3_S2(config-if)# switchport mode trunk
+Floor_L3_S2(config-if)# switchport trunk allowed vlan 50
+Floor_L3_S2(config-if)#
+Floor_L3_S2(config-if)#interface ethernet 1/3
+Floor_L3_S2(config-if)#switchport trunk encapsulation dot1q
+Floor_L3_S2(config-if)# switchport mode trunk
+Floor_L3_S2(config-if)# switchport trunk allowed vlan 60
+Floor_L3_S2(config-if)#
+Floor_L3_S2(config-if)#end
+Floor_L3_S2#copy running-config startup-config
+Building configuration...
+Compressed configuration from 2289 bytes to 1314 bytes[OK]
+
+OSPF:
+
+Floor_L3_S2#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+Floor_L3_S2(config)#router ospf 20
+Floor_L3_S2(config-router)#router-id 20.20.20.20
+Floor_L3_S2(config-router)#network 10.10.10.4 0.0.0.3 area 0
+Floor_L3_S2(config-router)#network 10.10.10.12 0.0.0.3 area 0
+Floor_L3_S2(config-router)#network 192.168.10.192 0.0.0.63 area 0
+Floor_L3_S2(config-router)#network 192.168.11.0 0.0.0.63 area 0
+Floor_L3_S2(config-router)#network 192.168.11.64 0.0.0.63 area 0 
+Floor_L3_S2(config-router)#end
+Floor_L3_S2#copy running-config startup-config
+Destination filename [startup-config]? 
+Building configuration...
+Compressed configuration from 2517 bytes to 1431 bytes[OK]
+
+DHCP:
+
+Floor_L3_S2#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+Floor_L3_S2(config)#ip dhcp excluded-address 192.168.10.1
+Floor_L3_S2(config)#ip dhcp excluded-address 192.168.10.65
+Floor_L3_S2(config)#ip dhcp excluded-address 192.168.10.129
+Floor_L3_S2(config)#
+Floor_L3_S2(config)#ip dhcp excluded-address 192.168.10.193
+Floor_L3_S2(config)#ip dhcp excluded-address 192.168.11.1
+Floor_L3_S2(config)#ip dhcp excluded-address 192.168.11.65
+Floor_L3_S2(config)#
+Floor_L3_S2(config)#ip dhcp pool VLAN10
+Floor_L3_S2(dhcp-config)# network 192.168.10.0 255.255.255.192
+Floor_L3_S2(dhcp-config)# default-router 192.168.10.1
+Floor_L3_S2(dhcp-config)# dns-server 8.8.8.8
+Floor_L3_S2(dhcp-config)#
+Floor_L3_S2(dhcp-config)#ip dhcp pool VLAN20
+Floor_L3_S2(dhcp-config)# network 192.168.10.64 255.255.255.192
+Floor_L3_S2(dhcp-config)# default-router 192.168.10.65
+Floor_L3_S2(dhcp-config)# dns-server 8.8.8.8
+Floor_L3_S2(dhcp-config)#
+Floor_L3_S2(dhcp-config)#ip dhcp pool VLAN30
+Floor_L3_S2(dhcp-config)# network 192.168.10.128 255.255.255.192
+Floor_L3_S2(dhcp-config)# default-router 192.168.10.129
+Floor_L3_S2(dhcp-config)# dns-server 8.8.8.8
+Floor_L3_S2(dhcp-config)#
+Floor_L3_S2(dhcp-config)#
+Floor_L3_S2(dhcp-config)#ip dhcp pool VLAN40
+Floor_L3_S2(dhcp-config)# network 192.168.10.192 255.255.255.192
+Floor_L3_S2(dhcp-config)# default-router 192.168.10.193
+Floor_L3_S2(dhcp-config)# dns-server 8.8.8.8
+Floor_L3_S2(dhcp-config)#
+Floor_L3_S2(dhcp-config)#ip dhcp pool VLAN50
+Floor_L3_S2(dhcp-config)# network 192.168.11.0 255.255.255.192
+Floor_L3_S2(dhcp-config)# default-router 192.168.11.1
+Floor_L3_S2(dhcp-config)# dns-server 8.8.8.8
+Floor_L3_S2(dhcp-config)#
+Floor_L3_S2(dhcp-config)#ip dhcp pool VLAN60
+Floor_L3_S2(dhcp-config)# network 192.168.11.64 255.255.255.192
+Floor_L3_S2(dhcp-config)# default-router 192.168.11.65
+Floor_L3_S2(dhcp-config)# dns-server 8.8.8.8
+Floor_L3_S2(dhcp-config)#end
+Floor_L3_S2#copy running-config startup-config
+Destination filename [startup-config]? 
+Building configuration...
+Compressed configuration from 3429 bytes to 1789 bytes[OK]
+
+=========================================================================================
+Floor_L3_S3:
+
+------------------------------------------------
+Basic Configuration
+
+Floor_L3_S3#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+Floor_L3_S3(config)#enable secret Cisco
+Floor_L3_S3(config)#
+Floor_L3_S3(config)#line console 0
+Floor_L3_S3(config-line)#password Cisco
+Floor_L3_S3(config-line)#login
+Floor_L3_S3(config-line)#exit
+Floor_L3_S3(config)#
+Floor_L3_S3(config)#line vty 0 4
+Floor_L3_S3(config-line)#password Cisco
+Floor_L3_S3(config-line)#login
+Floor_L3_S3(config-line)#exit
+Floor_L3_S3(config)#
+Floor_L3_S3(config)#service password-encryption
+Floor_L3_S3(config)#
+Floor_L3_S3(config)#banner motd # UNAUTHORIZED ACCESS IS PROHIBITED #
+Floor_L3_S3(config)#end
+Floor_L3_S3#copy running-config startup-config
+Destination filename [startup-config]? 
+Building configuration...
+Compressed configuration from 1427 bytes to 908 bytes[OK]
+
+------------------------------------------------
+
+Interfaces:
+
+Floor_L3_S3#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+Floor_L3_S3(config)#ip routing
+Floor_L3_S3(config)#interface ethernet 0/0
+Floor_L3_S3(config-if)#no switchport
+Floor_L3_S3(config-if)#ip address 10.10.10.42 255.255.255.252
+Floor_L3_S3(config-if)#no shutdown
+Floor_L3_S3(config-if)#exit
+Floor_L3_S3(config)#interface ethernet 0/1
+Floor_L3_S3(config-if)#no switchport
+Floor_L3_S3(config-if)#ip address 10.10.10.50 255.255.255.252
+Floor_L3_S3(config-if)#no shutdown
+Floor_L3_S3(config-if)#exit
+Floor_L3_S3(config)#end
+Floor_L3_S3#copy running-config startup-config
+Destination filename [startup-config]? 
+Building configuration...
+Compressed configuration from 1537 bytes to 978 bytes[OK]
+
+VLANs:
+
+Floor_L3_S3#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+Floor_L3_S3(config)#vlan 10
+Floor_L3_S3(config-vlan)#name Managment
+Floor_L3_S3(config-vlan)#vlan 20 
+Floor_L3_S3(config-vlan)#name Research
+Floor_L3_S3(config-vlan)#vlan 30
+Floor_L3_S3(config-vlan)#name HR
+Floor_L3_S3(config-vlan)#vlan 40
+Floor_L3_S3(config-vlan)#name Marketing 
+Floor_L3_S3(config-vlan)#vlan 50
+Floor_L3_S3(config-vlan)#name Accounts
+Floor_L3_S3(config-vlan)#vlan 60
+Floor_L3_S3(config-vlan)#name Finance
+Floor_L3_S3(config-vlan)#vlan 70
+Floor_L3_S3(config-vlan)#name Logistics
+Floor_L3_S3(config-vlan)#vlan 80
+Floor_L3_S3(config-vlan)#name Customer
+Floor_L3_S3(config-vlan)#vlan 90
+Floor_L3_S3(config-vlan)#name Guest
+Floor_L3_S3(config-vlan)#vlan 100
+Floor_L3_S3(config-vlan)#name Admin
+Floor_L3_S3(config-vlan)#vlan 110
+Floor_L3_S3(config-vlan)#name ICT
+Floor_L3_S3(config-vlan)#vlan 120
+Floor_L3_S3(config-vlan)#name SERVER_ROOM
+Floor_L3_S3(config-vlan)#end
+Floor_L3_S3#copy running-config startup-config
+Destination filename [startup-config]? 
+Building configuration...
+Compressed configuration from 1537 bytes to 977 bytes[OK]
+
+
+SVI:
+
+Floor_L3_S3#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+Floor_L3_S3(config)#interface vlan 70
+Floor_L3_S3(config-if)# ip address 192.168.11.129 255.255.255.192
+Floor_L3_S3(config-if)# no shutdown
+Floor_L3_S3(config-if)#
+Floor_L3_S3(config-if)#interface vlan 80
+Floor_L3_S3(config-if)# ip address 192.168.11.193 255.255.255.192
+Floor_L3_S3(config-if)# no shutdown
+Floor_L3_S3(config-if)#
+Floor_L3_S3(config-if)#interface vlan 90
+Floor_L3_S3(config-if)# ip address 192.168.12.1 255.255.255.192
+Floor_L3_S3(config-if)# no shutdown
+Floor_L3_S3(config-if)#end
+Floor_L3_S3#copy running-config startup-config
+Destination filename [startup-config]? 
+Building configuration...
+Compressed configuration from 1721 bytes to 1063 bytes[OK]
+
+Trunk:
+
+Floor_L3_S3#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+Floor_L3_S3(config)#interface ethernet 0/2
+Floor_L3_S3(config-if)#switchport trunk encapsulation dot1q
+Floor_L3_S3(config-if)# switchport mode trunk
+Floor_L3_S3(config-if)# switchport trunk allowed vlan 70
+Floor_L3_S3(config-if)#
+Floor_L3_S3(config-if)#interface ethernet 0/3
+Floor_L3_S3(config-if)#switchport trunk encapsulation dot1q
+Floor_L3_S3(config-if)# switchport mode trunk
+Floor_L3_S3(config-if)# switchport trunk allowed vlan 80
+Floor_L3_S3(config-if)#
+Floor_L3_S3(config-if)#interface ethernet 1/0
+Floor_L3_S3(config-if)#switchport trunk encapsulation dot1q
+Floor_L3_S3(config-if)# switchport mode trunk
+Floor_L3_S3(config-if)# switchport trunk allowed vlan 90
+Floor_L3_S3(config-if)#
+Floor_L3_S3(config-if)#interface ethernet 1/1
+Floor_L3_S3(config-if)#switchport trunk encapsulation dot1q
+Floor_L3_S3(config-if)# switchport mode trunk
+Floor_L3_S3(config-if)# switchport trunk allowed vlan 100
+Floor_L3_S3(config-if)#
+Floor_L3_S3(config-if)#interface ethernet 1/2
+Floor_L3_S3(config-if)#switchport trunk encapsulation dot1q
+Floor_L3_S3(config-if)# switchport mode trunk
+Floor_L3_S3(config-if)# switchport trunk allowed vlan 110
+Floor_L3_S3(config-if)#
+Floor_L3_S3(config-if)#interface ethernet 1/3
+Floor_L3_S3(config-if)#switchport trunk encapsulation dot1q
+Floor_L3_S3(config-if)# switchport mode trunk
+Floor_L3_S3(config-if)# switchport trunk allowed vlan 120
+Floor_L3_S3(config-if)#
+Floor_L3_S3(config-if)#end
+Floor_L3_S3#copy running-config startup-config
+Destination filename [startup-config]? 
+Building configuration...
+Compressed configuration from 2294 bytes to 1311 bytes[OK]
+
+OSPF:
+
+Floor_L3_S3#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+Floor_L3_S3(config)#router ospf 30
+Floor_L3_S3(config-router)#router-id 30.30.30.30
+Floor_L3_S3(config-router)#network 10.10.10.40 0.0.0.3 area 0
+Floor_L3_S3(config-router)#network 10.10.10.48 0.0.0.3 area 0
+Floor_L3_S3(config-router)#network 192.168.11.128 0.0.0.63 area 0
+Floor_L3_S3(config-router)#network 192.168.11.192 0.0.0.63 area 0
+Floor_L3_S3(config-router)#network 192.168.12.0 0.0.0.63 area 0 
+Floor_L3_S3(config-router)#end
+Floor_L3_S3#copy running-config startup-config
+Destination filename [startup-config]? 
+Building configuration...
+Compressed configuration from 2524 bytes to 1431 bytes[OK]
+
+DHCP:
+
+Floor_L3_S3#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+Floor_L3_S3(config)#ip dhcp excluded-address 192.168.11.129
+Floor_L3_S3(config)#ip dhcp excluded-address 192.168.11.193
+Floor_L3_S3(config)#ip dhcp excluded-address 192.168.12.1
+Floor_L3_S3(config)#
+Floor_L3_S3(config)#ip dhcp excluded-address 192.168.12.65
+Floor_L3_S3(config)#ip dhcp excluded-address 192.168.12.129
+Floor_L3_S3(config)#ip dhcp excluded-address 192.168.12.193
+Floor_L3_S3(config)#
+Floor_L3_S3(config)#ip dhcp pool VLAN70
+Floor_L3_S3(dhcp-config)# network 192.168.11.128 255.255.255.192
+Floor_L3_S3(dhcp-config)# default-router 192.168.11.129
+Floor_L3_S3(dhcp-config)# dns-server 8.8.8.8
+Floor_L3_S3(dhcp-config)#
+Floor_L3_S3(dhcp-config)#ip dhcp pool VLAN80
+Floor_L3_S3(dhcp-config)# network 192.168.11.192 255.255.255.192
+Floor_L3_S3(dhcp-config)# default-router 192.168.11.193
+Floor_L3_S3(dhcp-config)# dns-server 8.8.8.8
+Floor_L3_S3(dhcp-config)#
+Floor_L3_S3(dhcp-config)#ip dhcp pool VLAN90
+Floor_L3_S3(dhcp-config)# network 192.168.12.0 255.255.255.192
+Floor_L3_S3(dhcp-config)# default-router 192.168.12.1
+Floor_L3_S3(dhcp-config)# dns-server 8.8.8.8
+Floor_L3_S3(dhcp-config)#
+Floor_L3_S3(dhcp-config)#ip dhcp pool VLAN100
+Floor_L3_S3(dhcp-config)# network 192.168.12.64 255.255.255.192
+Floor_L3_S3(dhcp-config)# default-router 192.168.12.65
+Floor_L3_S3(dhcp-config)# dns-server 8.8.8.8
+Floor_L3_S3(dhcp-config)#
+Floor_L3_S3(dhcp-config)#ip dhcp pool VLAN110
+Floor_L3_S3(dhcp-config)# network 192.168.12.128 255.255.255.192
+Floor_L3_S3(dhcp-config)# default-router 192.168.12.129
+Floor_L3_S3(dhcp-config)# dns-server 8.8.8.8
+Floor_L3_S3(dhcp-config)#
+Floor_L3_S3(dhcp-config)#ip dhcp pool VLAN120
+Floor_L3_S3(dhcp-config)# network 192.168.12.192 255.255.255.192
+Floor_L3_S3(dhcp-config)# default-router 192.168.12.193
+Floor_L3_S3(dhcp-config)# dns-server 8.8.8.8
+Floor_L3_S3(dhcp-config)#end
+Floor_L3_S3#copy running-config startup-config
+Destination filename [startup-config]? 
+Building configuration...
+Compressed configuration from 3448 bytes to 1810 bytes[OK]
+
+=========================================================================================
+Floor_L3_S4:
+
+------------------------------------------------
+Basic Configuration
+
+Floor_L3_S4#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+Floor_L3_S4(config)#enable secret Cisco
+Floor_L3_S4(config)#
+Floor_L3_S4(config)#line console 0
+Floor_L3_S4(config-line)#password Cisco
+Floor_L3_S4(config-line)#login
+Floor_L3_S4(config-line)#exit
+Floor_L3_S4(config)#
+Floor_L3_S4(config)#line vty 0 4
+Floor_L3_S4(config-line)#password Cisco
+Floor_L3_S4(config-line)#login
+Floor_L3_S4(config-line)#exit
+Floor_L3_S4(config)#
+Floor_L3_S4(config)#service password-encryption
+Floor_L3_S4(config)#
+Floor_L3_S4(config)#banner motd # UNAUTHORIZED ACCESS IS PROHIBITED #
+Floor_L3_S4(config)#end
+Floor_L3_S4#copy running-config startup-config
+Destination filename [startup-config]? 
+Building configuration...
+Compressed configuration from 1427 bytes to 918 bytes[OK]
+
+------------------------------------------------
+
+
+Interfaces:
+
+Floor_L3_S4#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+Floor_L3_S4(config)#ip routing
+Floor_L3_S4(config)#interface ethernet 0/0
+Floor_L3_S4(config-if)#no switchport
+Floor_L3_S4(config-if)#ip address 10.10.10.46 255.255.255.252
+Floor_L3_S4(config-if)#no shutdown
+Floor_L3_S4(config-if)#exit
+Floor_L3_S4(config)#interface ethernet 0/1
+Floor_L3_S4(config-if)#no switchport
+Floor_L3_S4(config-if)#ip address 10.10.10.54 255.255.255.252
+Floor_L3_S4(config-if)#no shutdown
+Floor_L3_S4(config-if)#exit
+Floor_L3_S4(config)#end
+Floor_L3_S4#copy running-config startup-config
+Destination filename [startup-config]? 
+Building configuration...
+Compressed configuration from 1537 bytes to 985 bytes[OK]
+
+
+
+
+
+VLANs:
+Floor_L3_S4#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+Floor_L3_S4(config)#vlan 10
+Floor_L3_S4(config-vlan)#name Managment
+Floor_L3_S4(config-vlan)#vlan 20 
+Floor_L3_S4(config-vlan)#name Research
+Floor_L3_S4(config-vlan)#vlan 30
+Floor_L3_S4(config-vlan)#name HR
+Floor_L3_S4(config-vlan)#vlan 40
+Floor_L3_S4(config-vlan)#name Marketing 
+Floor_L3_S4(config-vlan)#vlan 50
+Floor_L3_S4(config-vlan)#name Accounts
+Floor_L3_S4(config-vlan)#vlan 60
+Floor_L3_S4(config-vlan)#name Finance
+Floor_L3_S4(config-vlan)#vlan 70
+Floor_L3_S4(config-vlan)#name Logistics
+Floor_L3_S4(config-vlan)#vlan 80
+Floor_L3_S4(config-vlan)#name Customer
+Floor_L3_S4(config-vlan)#vlan 90
+Floor_L3_S4(config-vlan)#name Guest
+Floor_L3_S4(config-vlan)#vlan 100
+Floor_L3_S4(config-vlan)#name Admin
+Floor_L3_S4(config-vlan)#vlan 110
+Floor_L3_S4(config-vlan)#name ICT
+Floor_L3_S4(config-vlan)#vlan 120
+Floor_L3_S4(config-vlan)#name SERVER_ROOM
+Floor_L3_S4(config-vlan)#end
+Floor_L3_S4#copy running-config startup-config
+Destination filename [startup-config]? 
+Building configuration...
+Compressed configuration from 1537 bytes to 988 bytes[OK]
+
+SVI:
+
+Floor_L3_S4#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+Floor_L3_S4(config)#interface vlan 100
+Floor_L3_S4(config-if)# ip address 192.168.12.65 255.255.255.192
+Floor_L3_S4(config-if)# no shutdown
+Floor_L3_S4(config-if)#
+Floor_L3_S4(config-if)#interface vlan 110
+Floor_L3_S4(config-if)# ip address 192.168.12.129 255.255.255.192
+Floor_L3_S4(config-if)# no shutdown
+Floor_L3_S4(config-if)#
+Floor_L3_S4(config-if)#interface vlan 120
+Floor_L3_S4(config-if)# ip address 192.168.12.193 255.255.255.192
+Floor_L3_S4(config-if)# no shutdown
+Floor_L3_S4(config-if)#end
+Floor_L3_S4#copy running-config startup-config
+Destination filename [startup-config]? 
+Building configuration...
+
+Trunk:
+
+Floor_L3_S4#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+Floor_L3_S4(config)#interface ethernet 0/2
+Floor_L3_S4(config-if)#switchport trunk encapsulation dot1q
+Floor_L3_S4(config-if)# switchport mode trunk
+Floor_L3_S4(config-if)# switchport trunk allowed vlan 70
+Floor_L3_S4(config-if)#
+Floor_L3_S4(config-if)#interface ethernet 0/3
+Floor_L3_S4(config-if)#switchport trunk encapsulation dot1q
+Floor_L3_S4(config-if)# switchport mode trunk
+Floor_L3_S4(config-if)# switchport trunk allowed vlan 80
+Floor_L3_S4(config-if)#
+Floor_L3_S4(config-if)#interface ethernet 1/0
+Floor_L3_S4(config-if)#switchport trunk encapsulation dot1q
+Floor_L3_S4(config-if)# switchport mode trunk
+Floor_L3_S4(config-if)# switchport trunk allowed vlan 90
+Floor_L3_S4(config-if)#
+Floor_L3_S4(config-if)#interface ethernet 1/1
+Floor_L3_S4(config-if)#switchport trunk encapsulation dot1q
+Floor_L3_S4(config-if)# switchport mode trunk
+Floor_L3_S4(config-if)# switchport trunk allowed vlan 100
+Floor_L3_S4(config-if)#
+Floor_L3_S4(config-if)#interface ethernet 1/2
+Floor_L3_S4(config-if)#switchport trunk encapsulation dot1q
+Floor_L3_S4(config-if)# switchport mode trunk
+Floor_L3_S4(config-if)# switchport trunk allowed vlan 110
+Floor_L3_S4(config-if)#
+Floor_L3_S4(config-if)#interface ethernet 1/3
+Floor_L3_S4(config-if)#switchport trunk encapsulation dot1q
+Floor_L3_S4(config-if)# switchport mode trunk
+Floor_L3_S4(config-if)# switchport trunk allowed vlan 120
+Floor_L3_S4(config-if)#
+Floor_L3_S4(config-if)#end
+Floor_L3_S4#copy running-config startup-config
+Destination filename [startup-config]? 
+Building configuration...
+Compressed configuration from 2298 bytes to 1315 bytes[OK]
+
+OSPF:
+
+Floor_L3_S4#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+Floor_L3_S4(config)#router ospf 40
+Floor_L3_S4(config-router)#router-id 40.40.40.40
+Floor_L3_S4(config-router)#network 10.10.10.48 0.0.0.3 area 0
+Floor_L3_S4(config-router)#network 10.10.10.52 0.0.0.3 area 0
+Floor_L3_S4(config-router)#network 192.168.12.64 0.0.0.63 area 0
+Floor_L3_S4(config-router)#network 192.168.12.128 0.0.0.63 area 0
+Floor_L3_S4(config-router)#network 192.168.12.192 0.0.0.63 area 0 
+Floor_L3_S4(config-router)#end
+Floor_L3_S4#copy running-config startup-config
+Destination filename [startup-config]? 
+Building configuration...
+Compressed configuration from 2529 bytes to 1440 bytes[OK]
+
+DHCP:
+
+Floor_L3_S4#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+Floor_L3_S4(config)#ip dhcp excluded-address 192.168.11.129
+Floor_L3_S4(config)#ip dhcp excluded-address 192.168.11.193
+Floor_L3_S4(config)#ip dhcp excluded-address 192.168.12.1
+Floor_L3_S4(config)#
+Floor_L3_S4(config)#ip dhcp excluded-address 192.168.12.65
+Floor_L3_S4(config)#ip dhcp excluded-address 192.168.12.129
+Floor_L3_S4(config)#ip dhcp excluded-address 192.168.12.193
+Floor_L3_S4(config)#
+Floor_L3_S4(config)#ip dhcp pool VLAN70
+Floor_L3_S4(dhcp-config)# network 192.168.11.128 255.255.255.192
+Floor_L3_S4(dhcp-config)# default-router 192.168.11.129
+Floor_L3_S4(dhcp-config)# dns-server 8.8.8.8
+Floor_L3_S4(dhcp-config)#
+Floor_L3_S4(dhcp-config)#ip dhcp pool VLAN80
+Floor_L3_S4(dhcp-config)# network 192.168.11.192 255.255.255.192
+Floor_L3_S4(dhcp-config)# default-router 192.168.11.193
+Floor_L3_S4(dhcp-config)# dns-server 8.8.8.8
+Floor_L3_S4(dhcp-config)#
+Floor_L3_S4(dhcp-config)#ip dhcp pool VLAN90
+Floor_L3_S4(dhcp-config)# network 192.168.12.0 255.255.255.192
+Floor_L3_S4(dhcp-config)# default-router 192.168.12.1
+Floor_L3_S4(dhcp-config)# dns-server 8.8.8.8
+Floor_L3_S4(dhcp-config)#
+Floor_L3_S4(dhcp-config)#ip dhcp pool VLAN100
+Floor_L3_S4(dhcp-config)# network 192.168.12.64 255.255.255.192
+Floor_L3_S4(dhcp-config)# default-router 192.168.12.65
+Floor_L3_S4(dhcp-config)# dns-server 8.8.8.8
+Floor_L3_S4(dhcp-config)#
+Floor_L3_S4(dhcp-config)#ip dhcp pool VLAN110
+Floor_L3_S4(dhcp-config)# network 192.168.12.128 255.255.255.192
+Floor_L3_S4(dhcp-config)# default-router 192.168.12.129
+Floor_L3_S4(dhcp-config)# dns-server 8.8.8.8
+Floor_L3_S4(dhcp-config)#
+Floor_L3_S4(dhcp-config)#ip dhcp pool VLAN120
+Floor_L3_S4(dhcp-config)# network 192.168.12.192 255.255.255.192
+Floor_L3_S4(dhcp-config)# default-router 192.168.12.193
+Floor_L3_S4(dhcp-config)# dns-server 8.8.8.8
+Floor_L3_S4(dhcp-config)#end
+Floor_L3_S4#copy running-config startup-config
+Destination filename [startup-config]? 
+Building configuration...
+Compressed configuration from 3453 bytes to 1816 bytes[OK]
+
+-----------------------------------------------------------------------------------------
+|					Switch L2					|
+-----------------------------------------------------------------------------------------
+
+
+S1:
+
+------------------------------------------------
+Basic Configuration
+S1#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+S1(config)#enable secret Cisco
+S1(config)#
+S1(config)#line console 0
+S1(config-line)#password Cisco
+S1(config-line)#login
+S1(config-line)#exit
+S1(config)#line vty 0 4
+S1(config-line)#password Cisco
+S1(config-line)#login
+S1(config-line)#exit
+S1(config)#service password-encryption
+S1(config)#banner motd # UNAUTHORIZED ACCESS IS PROHIBITED #
+S1(config)#end
+S1#copy running-config startup-config
+Destination filename [startup-config]? 
+Building configuration...
+Compressed configuration from 1396 bytes to 893 bytes[OK]
+
+--------------------------------------------------
+
+
+VLANs:
+
+S1#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+S1(config)#vlan 10
+S1(config-vlan)#name Managment
+S1(config-vlan)#vlan 20 
+S1(config-vlan)#name Research
+S1(config-vlan)#vlan 30
+S1(config-vlan)#name HR
+S1(config-vlan)#vlan 40
+S1(config-vlan)#name Marketing 
+S1(config-vlan)#vlan 50
+S1(config-vlan)#name Accounts
+S1(config-vlan)#vlan 60
+S1(config-vlan)#name Finance
+S1(config-vlan)#vlan 70
+S1(config-vlan)#name Logistics
+S1(config-vlan)#vlan 80
+S1(config-vlan)#name Customer
+S1(config-vlan)#vlan 90
+S1(config-vlan)#name Guest
+S1(config-vlan)#vlan 100
+S1(config-vlan)#name Admin
+S1(config-vlan)#vlan 110
+S1(config-vlan)#name ICT
+S1(config-vlan)#vlan 120
+S1(config-vlan)#name SERVER_ROOM
+S1(config-vlan)#end
+S1#copy running-config startup-config
+Destination filename [startup-config]? 
+Building configuration...
+Compressed configuration from 1396 bytes to 891 bytes[OK]
+
+Access:
+
+S1#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+S1(config)#interface ethernet 0/2
+S1(config-if)#switchport mode access 
+S1(config-if)#switchport access vlan 10
+S1(config-if)#exit
+S1(config)#end
+S1#copy running-config startup-config
+Destination filename [startup-config]? 
+Building configuration...
+Compressed configuration from 1447 bytes to 924 bytes[OK]
+
+Trunk:
+
+S1#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+S1(config)#interface ethernet 0/0
+S1(config-if)#switchport trunk encapsulation dot1q 
+S1(config-if)#switchport mode trunk 
+S1(config-if)#switchport trunk allowed vlan 10
+S1(config-if)#exit
+S1(config)#end
+S1#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+S1(config)#interface ethernet 0/1
+S1(config-if)#switchport trunk encapsulation dot1q 
+S1(config-if)#switchport mode trunk 
+S1(config-if)#switchport trunk allowed vlan 10
+S1(config-if)#exit
+S1(config)#end
+S1#copy running-config startup-config
+Destination filename [startup-config]? 
+Building configuration...
+Compressed configuration from 1637 bytes to 1026 bytes[OK]
+
+=========================================================================================
+S2:
+
+------------------------------------------------
+Basic Configuration
+
+S2#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+S2(config)#enable secret Cisco
+S2(config)#
+S2(config)#line console 0
+S2(config-line)#password Cisco
+S2(config-line)#login
+S2(config-line)#exit
+S2(config)#
+S2(config)#line vty 0 4
+S2(config-line)#password Cisco
+S2(config-line)#login
+S2(config-line)#exit
+S2(config)#
+S2(config)#service password-encryption
+S2(config)#
+S2(config)#banner motd # UNAUTHORIZED ACCESS IS PROHIBITED #
+S2(config)#end
+S2#copy running-config startup-config
+Destination filename [startup-config]? 
+Building configuration...
+Compressed configuration from 1396 bytes to 890 bytes[OK]
+
+--------------------------------------------------
+
+
+VLANs:
+
+S2#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+S2(config)#vlan 10
+S2(config-vlan)#name Managment
+S2(config-vlan)#vlan 20 
+S2(config-vlan)#name Research
+S2(config-vlan)#vlan 30
+S2(config-vlan)#name HR
+S2(config-vlan)#vlan 40
+S2(config-vlan)#name Marketing 
+S2(config-vlan)#vlan 50
+S2(config-vlan)#name Accounts
+S2(config-vlan)#vlan 60
+S2(config-vlan)#name Finance
+S2(config-vlan)#vlan 70
+S2(config-vlan)#name Logistics
+S2(config-vlan)#vlan 80
+S2(config-vlan)#name Customer
+S2(config-vlan)#vlan 90
+S2(config-vlan)#name Guest
+S2(config-vlan)#vlan 100
+S2(config-vlan)#name Admin
+S2(config-vlan)#vlan 110
+S2(config-vlan)#name ICT
+S2(config-vlan)#vlan 120
+S2(config-vlan)#name SERVER_ROOM
+S2(config-vlan)#end
+S2#copy running-config startup-config
+Destination filename [startup-config]? 
+Building configuration...
+Compressed configuration from 1396 bytes to 886 bytes[OK]
+
+Access:
+
+S2#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+S2(config)#interface ethernet 0/2
+S2(config-if)#switchport mode access 
+S2(config-if)#switchport access vlan 20
+S2(config-if)#exit
+S2(config)#end
+S2#copy running-config startup-config
+Destination filename [startup-config]? 
+Building configuration...
+Compressed configuration from 1447 bytes to 926 bytes[OK]
+
+Trunk:
+
+
+S2#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+S2(config)#interface ethernet 0/0
+S2(config-if)#switchport trunk encapsulation dot1q 
+S2(config-if)#switchport mode trunk 
+S2(config-if)#switchport trunk allowed vlan 20
+S2(config-if)#exit
+S2(config)#end
+S2#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+S2(config)#interface ethernet 0/1
+S2(config-if)#switchport trunk encapsulation dot1q 
+S2(config-if)#switchport mode trunk 
+S2(config-if)#switchport trunk allowed vlan 20
+S2(config-if)#exit
+S2(config)#end
+S2#copy running-config startup-config
+Destination filename [startup-config]? 
+Building configuration...
+Compressed configuration from 1637 bytes to 1025 bytes[OK]
+
+=========================================================================================
+S3:
+
+------------------------------------------------
+Basic Configuration
+
+S3#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+S3(config)#enable secret Cisco
+S3(config)#
+S3(config)#line console 0
+S3(config-line)#password Cisco
+S3(config-line)#login
+S3(config-line)#exit
+S3(config)#
+S3(config)#line vty 0 4
+S3(config-line)#password Cisco
+S3(config-line)#login
+S3(config-line)#exit
+S3(config)#
+S3(config)#service password-encryption
+S3(config)#
+S3(config)#banner motd # UNAUTHORIZED ACCESS IS PROHIBITED #
+S3(config)#end
+S3#copy running-config startup-config
+Destination filename [startup-config]? 
+Building configuration...
+Compressed configuration from 1396 bytes to 891 bytes[OK]
+
+
+--------------------------------------------------
+
+
+VLANs:
+
+S3#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+S3(config)#vlan 10
+S3(config-vlan)#name Managment
+S3(config-vlan)#vlan 20 
+S3(config-vlan)#name Research
+S3(config-vlan)#vlan 30
+S3(config-vlan)#name HR
+S3(config-vlan)#vlan 40
+S3(config-vlan)#name Marketing 
+S3(config-vlan)#vlan 50
+S3(config-vlan)#name Accounts
+S3(config-vlan)#vlan 60
+S3(config-vlan)#name Finance
+S3(config-vlan)#vlan 70
+S3(config-vlan)#name Logistics
+S3(config-vlan)#vlan 80
+S3(config-vlan)#name Customer
+S3(config-vlan)#vlan 90
+S3(config-vlan)#name Guest
+S3(config-vlan)#vlan 100
+S3(config-vlan)#name Admin
+S3(config-vlan)#vlan 110
+S3(config-vlan)#name ICT
+S3(config-vlan)#vlan 120
+S3(config-vlan)#name SERVER_ROOM
+S3(config-vlan)#end
+S3#copy running-config startup-config
+Destination filename [startup-config]? 
+Building configuration...
+Compressed configuration from 1396 bytes to 894 bytes[OK]
+
+
+
+Access:
+S3#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+S3(config)#interface ethernet 0/2
+S3(config-if)#switchport mode access 
+S3(config-if)#switchport access vlan 30
+S3(config-if)#exit
+S3(config)#end
+S3#copy running-config startup-config
+Destination filename [startup-config]? 
+Building configuration...
+Compressed configuration from 1447 bytes to 924 bytes[OK]
+
+Trunk:
+
+
+S3#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+S3(config)#interface ethernet 0/0
+S3(config-if)#switchport trunk encapsulation dot1q 
+S3(config-if)#switchport mode trunk 
+S3(config-if)#switchport trunk allowed vlan 30
+S3(config-if)#exit
+S3(config)#end
+S3#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+S3(config)#interface ethernet 0/1
+S3(config-if)#switchport trunk encapsulation dot1q 
+S3(config-if)#switchport mode trunk 
+S3(config-if)#switchport trunk allowed vlan 30
+S3(config-if)#exit
+S3(config)#end
+S3#copy running-config startup-config
+Destination filename [startup-config]? 
+Building configuration...
+Compressed configuration from 1637 bytes to 1025 bytes[OK]
+
+
+
+=========================================================================================
+S4:
+
+------------------------------------------------
+Basic Configuration
+
+S4#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+S4(config)#enable secret Cisco
+S4(config)#
+S4(config)#line console 0
+S4(config-line)#password Cisco
+S4(config-line)#login
+S4(config-line)#exit
+S4(config)#
+S4(config)#line vty 0 4
+S4(config-line)#password Cisco
+S4(config-line)#login
+S4(config-line)#exit
+S4(config)#
+S4(config)#service password-encryption
+S4(config)#
+S4(config)#banner motd # UNAUTHORIZED ACCESS IS PROHIBITED #
+S4(config)#end
+S4#copy running-config startup-config
+Destination filename [startup-config]? 
+Building configuration...
+Compressed configuration from 1396 bytes to 894 bytes[OK]
+
+--------------------------------------------------
+
+
+VLANs:
+
+S4#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+S4(config)#vlan 10
+S4(config-vlan)#name Managment
+S4(config-vlan)#vlan 20 
+S4(config-vlan)#name Research
+S4(config-vlan)#vlan 30
+S4(config-vlan)#name HR
+S4(config-vlan)#vlan 40
+S4(config-vlan)#name Marketing 
+S4(config-vlan)#vlan 50
+S4(config-vlan)#name Accounts
+S4(config-vlan)#vlan 60
+S4(config-vlan)#name Finance
+S4(config-vlan)#vlan 70
+S4(config-vlan)#name Logistics
+S4(config-vlan)#vlan 80
+S4(config-vlan)#name Customer
+S4(config-vlan)#vlan 90
+S4(config-vlan)#name Guest
+S4(config-vlan)#vlan 100
+S4(config-vlan)#name Admin
+S4(config-vlan)#vlan 110
+S4(config-vlan)#name ICT
+S4(config-vlan)#vlan 120
+S4(config-vlan)#name SERVER_ROOM
+S4(config-vlan)#end
+S4#copy running-config startup-config
+Destination filename [startup-config]? 
+Building configuration...
+Compressed configuration from 1396 bytes to 894 bytes[OK]
+
+Access:
+
+S4#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+S4(config)#interface ethernet 0/2
+S4(config-if)#switchport mode access 
+S4(config-if)#switchport access vlan 40
+S4(config-if)#exit
+S4(config)#end
+S4#copy running-config startup-config
+Destination filename [startup-config]? 
+Building configuration...
+Compressed configuration from 1447 bytes to 920 bytes[OK]
+
+Trunk:
+
+S4#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+S4(config)#interface ethernet 0/0
+S4(config-if)#switchport trunk encapsulation dot1q 
+S4(config-if)#switchport mode trunk 
+S4(config-if)#switchport trunk allowed vlan 40
+S4(config-if)#exit
+S4(config)#end
+S4#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+S4(config)#interface ethernet 0/1
+S4(config-if)#switchport trunk encapsulation dot1q 
+S4(config-if)#switchport mode trunk 
+S4(config-if)#switchport trunk allowed vlan 40
+S4(config-if)#exit
+S4(config)#end
+S4#copy running-config startup-config
+Destination filename [startup-config]? 
+Building configuration...
+Compressed configuration from 1637 bytes to 1021 bytes[OK]
+
+=========================================================================================
+S5:
+
+------------------------------------------------
+Basic Configuration
+
+S5#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+S5(config)#enable secret Cisco
+S5(config)#
+S5(config)#line console 0
+S5(config-line)#password Cisco
+S5(config-line)#login
+S5(config-line)#exit
+S5(config)#
+S5(config)#line vty 0 4
+S5(config-line)#password Cisco
+S5(config-line)#login
+S5(config-line)#exit
+S5(config)#
+S5(config)#service password-encryption
+S5(config)#
+S5(config)#banner motd # UNAUTHORIZED ACCESS IS PROHIBITED #
+S5(config)#end
+S5#copy running-config startup-config
+Destination filename [startup-config]? 
+Building configuration...
+Compressed configuration from 1396 bytes to 894 bytes[OK]
+
+
+--------------------------------------------------
+
+
+VLANs:
+
+S5#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+S5(config)#vlan 10
+S5(config-vlan)#name Managment
+S5(config-vlan)#vlan 20 
+S5(config-vlan)#name Research
+S5(config-vlan)#vlan 30
+S5(config-vlan)#name HR
+S5(config-vlan)#vlan 40
+S5(config-vlan)#name Marketing 
+S5(config-vlan)#vlan 50
+S5(config-vlan)#name Accounts
+S5(config-vlan)#vlan 60
+S5(config-vlan)#name Finance
+S5(config-vlan)#vlan 70
+S5(config-vlan)#name Logistics
+S5(config-vlan)#vlan 80
+S5(config-vlan)#name Customer
+S5(config-vlan)#vlan 90
+S5(config-vlan)#name Guest
+S5(config-vlan)#vlan 100
+S5(config-vlan)#name Admin
+S5(config-vlan)#vlan 110
+S5(config-vlan)#name ICT
+S5(config-vlan)#vlan 120
+S5(config-vlan)#name SERVER_ROOM
+S5(config-vlan)#end
+S5#copy running-config startup-config
+Destination filename [startup-config]? 
+Building configuration...
+Compressed configuration from 1396 bytes to 894 bytes[OK]
+
+Access:
+
+S5#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+S5(config)#interface ethernet 0/2
+S5(config-if)#switchport mode access 
+S5(config-if)#switchport access vlan 50
+S5(config-if)#exit
+S5(config)#end
+S5#copy running-config startup-config
+Destination filename [startup-config]? 
+Building configuration...
+Compressed configuration from 1447 bytes to 923 bytes[OK]
+
+Trunk:
+
+S5#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+S5(config)#interface ethernet 0/0
+S5(config-if)#switchport trunk encapsulation dot1q 
+S5(config-if)#switchport mode trunk 
+S5(config-if)#switchport trunk allowed vlan 50
+S5(config-if)#exit
+S5(config)#end
+S5#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+S5(config)#interface ethernet 0/1
+S5(config-if)#switchport trunk encapsulation dot1q 
+S5(config-if)#switchport mode trunk 
+S5(config-if)#switchport trunk allowed vlan 50
+S5(config-if)#exit
+S5(config)#end
+S5#copy running-config startup-config
+Destination filename [startup-config]? 
+Building configuration...
+Compressed configuration from 1637 bytes to 1029 bytes[OK]
+
+=========================================================================================
+S6:
+
+
+------------------------------------------------
+Basic Configuration
+
+S6#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+S6(config)#enable secret Cisco
+S6(config)#
+S6(config)#line console 0
+S6(config-line)#password Cisco
+S6(config-line)#login
+S6(config-line)#exit
+S6(config)#
+S6(config)#line vty 0 4
+S6(config-line)#password Cisco
+S6(config-line)#login
+S6(config-line)#exit
+S6(config)#
+S6(config)#service password-encryption
+S6(config)#
+S6(config)#banner motd # UNAUTHORIZED ACCESS IS PROHIBITED #
+S6(config)#end
+S6#copy running-config startup-config
+Destination filename [startup-config]? 
+Building configuration...
+Compressed configuration from 1396 bytes to 889 bytes[OK]
+
+--------------------------------------------------
+
+
+VLANs:
+
+S6#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+S6(config)#vlan 10
+S6(config-vlan)#name Managment
+S6(config-vlan)#vlan 20 
+S6(config-vlan)#name Research
+S6(config-vlan)#vlan 30
+S6(config-vlan)#name HR
+S6(config-vlan)#vlan 40
+S6(config-vlan)#name Marketing 
+S6(config-vlan)#vlan 50
+S6(config-vlan)#name Accounts
+S6(config-vlan)#vlan 60
+S6(config-vlan)#name Finance
+S6(config-vlan)#vlan 70
+S6(config-vlan)#name Logistics
+S6(config-vlan)#vlan 80
+S6(config-vlan)#name Customer
+S6(config-vlan)#vlan 90
+S6(config-vlan)#name Guest
+S6(config-vlan)#vlan 100
+S6(config-vlan)#name Admin
+S6(config-vlan)#vlan 110
+S6(config-vlan)#name ICT
+S6(config-vlan)#vlan 120
+S6(config-vlan)#name SERVER_ROOM
+S6(config-vlan)#end
+S6#copy running-config startup-config
+Destination filename [startup-config]? 
+Building configuration...
+Compressed configuration from 1396 bytes to 893 bytes[OK]
+
+Access:
+
+S6#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+S6(config)#interface ethernet 0/2
+S6(config-if)#switchport mode access 
+S6(config-if)#switchport access vlan 60
+S6(config-if)#exit
+S6(config)#end
+S6#copy running-config startup-config
+Destination filename [startup-config]? 
+Building configuration...
+Compressed configuration from 1447 bytes to 929 bytes[OK]
+
+Trunk:
+
+S6#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+S6(config)#interface ethernet 0/0
+S6(config-if)#switchport trunk encapsulation dot1q 
+S6(config-if)#switchport mode trunk 
+S6(config-if)#switchport trunk allowed vlan 60
+S6(config-if)#exit
+S6(config)#end
+S6#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+S6(config)#interface ethernet 0/1
+S6(config-if)#switchport trunk encapsulation dot1q 
+S6(config-if)#switchport mode trunk 
+S6(config-if)#switchport trunk allowed vlan 60
+S6(config-if)#exit
+S6(config)#end
+S6#copy running-config startup-config
+Destination filename [startup-config]? 
+Building configuration...
+Compressed configuration from 1637 bytes to 1028 bytes[OK]
+
+=========================================================================================
+S7:
+
+------------------------------------------------
+Basic Configuration
+
+
+S7#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+S7(config)#enable secret Cisco
+S7(config)#
+S7(config)#line console 0
+S7(config-line)#password Cisco
+S7(config-line)#login
+S7(config-line)#exit
+S7(config)#
+S7(config)#line vty 0 4
+S7(config-line)#password Cisco
+S7(config-line)#login
+S7(config-line)#exit
+S7(config)#
+S7(config)#service password-encryption
+S7(config)#
+S7(config)#banner motd # UNAUTHORIZED ACCESS IS PROHIBITED #
+S7(config)#end
+S7#copy running-config startup-config
+Destination filename [startup-config]? 
+Building configuration...
+Compressed configuration from 1396 bytes to 888 bytes[OK]
+
+--------------------------------------------------
+
+
+VLANs:
+
+S7#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+S7(config)#vlan 10
+S7(config-vlan)#name Managment
+S7(config-vlan)#vlan 20 
+S7(config-vlan)#name Research
+S7(config-vlan)#vlan 30
+S7(config-vlan)#name HR
+S7(config-vlan)#vlan 40
+S7(config-vlan)#name Marketing 
+S7(config-vlan)#vlan 50
+S7(config-vlan)#name Accounts
+S7(config-vlan)#vlan 60
+S7(config-vlan)#name Finance
+S7(config-vlan)#vlan 70
+S7(config-vlan)#name Logistics
+S7(config-vlan)#vlan 80
+S7(config-vlan)#name Customer
+S7(config-vlan)#vlan 90
+S7(config-vlan)#name Guest
+S7(config-vlan)#vlan 100
+S7(config-vlan)#name Admin
+S7(config-vlan)#vlan 110
+S7(config-vlan)#name ICT
+S7(config-vlan)#vlan 120
+S7(config-vlan)#name SERVER_ROOM
+S7(config-vlan)#end
+S7#copy running-config startup-config
+Destination filename [startup-config]? 
+Building configuration...
+Compressed configuration from 1396 bytes to 885 bytes[OK]
+
+
+
+Access:
+
+S7#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+S7(config)#interface ethernet 0/2
+S7(config-if)#switchport mode access 
+S7(config-if)#switchport access vlan 70
+S7(config-if)#exit
+S7(config)#end
+S7#copy running-config startup-config
+Destination filename [startup-config]? 
+Building configuration...
+Compressed configuration from 1447 bytes to 916 bytes[OK]
+
+Trunk:
+
+S7#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+S7(config)#interface ethernet 0/0
+S7(config-if)#switchport trunk encapsulation dot1q 
+S7(config-if)#switchport mode trunk 
+S7(config-if)#switchport trunk allowed vlan 70
+S7(config-if)#exit
+S7(config)#end
+S7#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+S7(config)#interface ethernet 0/1
+S7(config-if)#switchport trunk encapsulation dot1q 
+S7(config-if)#switchport mode trunk 
+S7(config-if)#switchport trunk allowed vlan 70
+S7(config-if)#exit
+S7(config)#end
+S7#copy running-config startup-config
+Destination filename [startup-config]? 
+Building configuration...
+Compressed configuration from 1637 bytes to 1015 bytes[OK]
+
+
+=========================================================================================
+S8:
+
+------------------------------------------------
+Basic Configuration
+
+S8#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+S8(config)#enable secret Cisco
+S8(config)#
+S8(config)#line console 0
+S8(config-line)#password Cisco
+S8(config-line)#login
+S8(config-line)#exit
+S8(config)#
+S8(config)#line vty 0 4
+S8(config-line)#password Cisco
+S8(config-line)#login
+S8(config-line)#exit
+S8(config)#
+S8(config)#service password-encryption
+S8(config)#
+S8(config)#banner motd # UNAUTHORIZED ACCESS IS PROHIBITED #
+S8(config)#end
+S8#copy running-config startup-config
+Destination filename [startup-config]? 
+Building configuration...
+Compressed configuration from 1396 bytes to 894 bytes[OK]
+
+--------------------------------------------------
+
+
+VLANs:
+
+S8#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+S8(config)#vlan 10
+S8(config-vlan)#name Managment
+S8(config-vlan)#vlan 20 
+S8(config-vlan)#name Research
+S8(config-vlan)#vlan 30
+S8(config-vlan)#name HR
+S8(config-vlan)#vlan 40
+S8(config-vlan)#name Marketing 
+S8(config-vlan)#vlan 50
+S8(config-vlan)#name Accounts
+S8(config-vlan)#vlan 60
+S8(config-vlan)#name Finance
+S8(config-vlan)#vlan 70
+S8(config-vlan)#name Logistics
+S8(config-vlan)#vlan 80
+S8(config-vlan)#name Customer
+S8(config-vlan)#vlan 90
+S8(config-vlan)#name Guest
+S8(config-vlan)#vlan 100
+S8(config-vlan)#name Admin
+S8(config-vlan)#vlan 110
+S8(config-vlan)#name ICT
+S8(config-vlan)#vlan 120
+S8(config-vlan)#name SERVER_ROOM
+S8(config-vlan)#end
+S8#copy running-config startup-config
+Destination filename [startup-config]? 
+Building configuration...
+Compressed configuration from 1396 bytes to 891 bytes[OK]
+
+
+Access:
+
+S8#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+S8(config)#interface ethernet 0/2
+S8(config-if)#switchport mode access 
+S8(config-if)#switchport access vlan 80
+S8(config-if)#exit
+S8(config)#end
+S8#copy running-config startup-config
+Destination filename [startup-config]? 
+Building configuration...
+Compressed configuration from 1447 bytes to 924 bytes[OK]
+
+
+Trunk:
+
+S8#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+S8(config)#interface ethernet 0/0
+S8(config-if)#switchport trunk encapsulation dot1q 
+S8(config-if)#switchport mode trunk 
+S8(config-if)#switchport trunk allowed vlan 80
+S8(config-if)#exit
+S8(config)#end
+S8#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+S8(config)#interface ethernet 0/1
+S8(config-if)#switchport trunk encapsulation dot1q 
+S8(config-if)#switchport mode trunk 
+S8(config-if)#switchport trunk allowed vlan 80
+S8(config-if)#exit
+S8(config)#end
+S8#copy running-config startup-config
+Destination filename [startup-config]? 
+Building configuration...
+Compressed configuration from 1637 bytes to 1025 bytes[OK]
+
+
+
+=========================================================================================
+S9:
+
+------------------------------------------------
+Basic Configuration
+
+S9#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+S9(config)#enable secret Cisco
+S9(config)#
+S9(config)#line console 0
+S9(config-line)#password Cisco
+S9(config-line)#login
+S9(config-line)#exit
+S9(config)#
+S9(config)#line vty 0 4
+S9(config-line)#password Cisco
+S9(config-line)#login
+S9(config-line)#exit
+S9(config)#
+S9(config)#service password-encryption
+S9(config)#
+S9(config)#banner motd # UNAUTHORIZED ACCESS IS PROHIBITED #
+S9(config)#end
+S9#copy running-config startup-config
+Destination filename [startup-config]? 
+Building configuration...
+Compressed configuration from 1396 bytes to 889 bytes[OK]
+
+--------------------------------------------------
+
+
+VLANs:
+
+
+S9#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+S9(config)#vlan 10
+S9(config-vlan)#name Managment
+S9(config-vlan)#vlan 20 
+S9(config-vlan)#name Research
+S9(config-vlan)#vlan 30
+S9(config-vlan)#name HR
+S9(config-vlan)#vlan 40
+S9(config-vlan)#name Marketing 
+S9(config-vlan)#vlan 50
+S9(config-vlan)#name Accounts
+S9(config-vlan)#vlan 60
+S9(config-vlan)#name Finance
+S9(config-vlan)#vlan 70
+S9(config-vlan)#name Logistics
+S9(config-vlan)#vlan 80
+S9(config-vlan)#name Customer
+S9(config-vlan)#vlan 90
+S9(config-vlan)#name Guest
+S9(config-vlan)#vlan 100
+S9(config-vlan)#name Admin
+S9(config-vlan)#vlan 110
+S9(config-vlan)#name ICT
+S9(config-vlan)#vlan 120
+S9(config-vlan)#name SERVER_ROOM
+S9(config-vlan)#end
+S9#copy running-config startup-config
+Destination filename [startup-config]? 
+Building configuration...
+Compressed configuration from 1396 bytes to 894 bytes[OK]
+
+
+Access:
+
+
+S9#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+S9(config)#interface ethernet 0/2
+S9(config-if)#switchport mode access 
+S9(config-if)#switchport access vlan 90
+S9(config-if)#exit
+S9(config)#end
+S9#copy running-config startup-config
+Destination filename [startup-config]? 
+Building configuration...
+Compressed configuration from 1447 bytes to 920 bytes[OK]
+
+
+
+
+Trunk:
+
+
+
+S9#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+S9(config)#interface ethernet 0/0
+S9(config-if)#switchport trunk encapsulation dot1q 
+S9(config-if)#switchport mode trunk 
+S9(config-if)#switchport trunk allowed vlan 90
+S9(config-if)#exit
+S9(config)#end
+S9#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+S9(config)#interface ethernet 0/1
+S9(config-if)#switchport trunk encapsulation dot1q 
+S9(config-if)#switchport mode trunk 
+S9(config-if)#switchport trunk allowed vlan 90
+S9(config-if)#exit
+S9(config)#end
+S9#copy running-config startup-config
+Destination filename [startup-config]? 
+Building configuration...
+Compressed configuration from 1637 bytes to 1025 bytes[OK]
+
+
+
+
+
+
+=========================================================================================
+S10:
+
+------------------------------------------------
+Basic Configuration
+
+S10#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+S10(config)#enable secret Cisco
+S10(config)#
+S10(config)#line console 0
+S10(config-line)#password Cisco
+S10(config-line)#login
+S10(config-line)#exit
+S10(config)#
+S10(config)#line vty 0 4
+S10(config-line)#password Cisco
+S10(config-line)#login
+S10(config-line)#exit
+S10(config)#
+S10(config)#service password-encryption
+S10(config)#
+S10(config)#banner motd # UNAUTHORIZED ACCESS IS PROHIBITED #
+S10(config)#end
+S10#copy running-config startup-config
+Destination filename [startup-config]? 
+Building configuration...
+Compressed configuration from 1397 bytes to 898 bytes[OK]
+
+--------------------------------------------------
+
+
+VLANs:
+
+S10#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+S10(config)#vlan 10
+S10(config-vlan)#name Managment
+S10(config-vlan)#vlan 20 
+S10(config-vlan)#name Research
+S10(config-vlan)#vlan 30
+S10(config-vlan)#name HR
+S10(config-vlan)#vlan 40
+S10(config-vlan)#name Marketing 
+S10(config-vlan)#vlan 50
+S10(config-vlan)#name Accounts
+S10(config-vlan)#vlan 60
+S10(config-vlan)#name Finance
+S10(config-vlan)#vlan 70
+S10(config-vlan)#name Logistics
+S10(config-vlan)#vlan 80
+S10(config-vlan)#name Customer
+S10(config-vlan)#vlan 90
+S10(config-vlan)#name Guest
+S10(config-vlan)#vlan 100
+S10(config-vlan)#name Admin
+S10(config-vlan)#vlan 110
+S10(config-vlan)#name ICT
+S10(config-vlan)#vlan 120
+S10(config-vlan)#name SERVER_ROOM
+S10(config-vlan)#end
+S10#copy running-config startup-config
+Destination filename [startup-config]? 
+Building configuration...
+Compressed configuration from 1397 bytes to 895 bytes[OK]
+
+
+
+Access:
+
+S10#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+S10(config)#interface ethernet 0/2
+S10(config-if)#switchport mode access 
+S10(config-if)#switchport access vlan 100
+S10(config-if)#exit
+S10(config)#end
+S10#copy running-config startup-config
+Destination filename [startup-config]? 
+Building configuration...
+Compressed configuration from 1449 bytes to 926 bytes[OK]
+
+
+Trunk:
+
+S10#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+S10(config)#interface ethernet 0/0
+S10(config-if)#switchport trunk encapsulation dot1q 
+S10(config-if)#switchport mode trunk 
+S10(config-if)#switchport trunk allowed vlan 100
+S10(config-if)#exit
+S10(config)#end
+S10#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+S10(config)#interface ethernet 0/1
+S10(config-if)#switchport trunk encapsulation dot1q 
+S10(config-if)#switchport mode trunk 
+S10(config-if)#switchport trunk allowed vlan 100
+S10(config-if)#exit
+S10(config)#end
+S10#copy running-config startup-config
+Destination filename [startup-config]? 
+Building configuration...
+Compressed configuration from 1641 bytes to 1032 bytes[OK]
+
+
+=========================================================================================
+S11:
+
+------------------------------------------------
+Basic Configuration
+
+S11#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+S11(config)#enable secret Cisco
+S11(config)#
+S11(config)#line console 0
+S11(config-line)#password Cisco
+S11(config-line)#login
+S11(config-line)#exit
+S11(config)#
+S11(config)#line vty 0 4
+S11(config-line)#password Cisco
+S11(config-line)#login
+S11(config-line)#exit
+S11(config)#
+S11(config)#service password-encryption
+S11(config)#
+S11(config)#banner motd # UNAUTHORIZED ACCESS IS PROHIBITED #
+S11(config)#end
+S11#copy running-config startup-config
+Destination filename [startup-config]? 
+Building configuration...
+Compressed configuration from 1397 bytes to 895 bytes[OK]
+
+
+
+
+--------------------------------------------------
+
+
+VLANs:
+
+S11#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+S11(config)#vlan 10
+S11(config-vlan)#name Managment
+S11(config-vlan)#vlan 20 
+S11(config-vlan)#name Research
+S11(config-vlan)#vlan 30
+S11(config-vlan)#name HR
+S11(config-vlan)#vlan 40
+S11(config-vlan)#name Marketing 
+S11(config-vlan)#vlan 50
+S11(config-vlan)#name Accounts
+S11(config-vlan)#vlan 60
+S11(config-vlan)#name Finance
+S11(config-vlan)#vlan 70
+S11(config-vlan)#name Logistics
+S11(config-vlan)#vlan 80
+S11(config-vlan)#name Customer
+S11(config-vlan)#vlan 90
+S11(config-vlan)#name Guest
+S11(config-vlan)#vlan 100
+S11(config-vlan)#name Admin
+S11(config-vlan)#vlan 110
+S11(config-vlan)#name ICT
+S11(config-vlan)#vlan 120
+S11(config-vlan)#name SERVER_ROOM
+S11(config-vlan)#end
+S11#copy running-config startup-config
+Destination filename [startup-config]? 
+Building configuration...
+Compressed configuration from 1397 bytes to 896 bytes[OK]
+
+
+
+Access:
+
+S11#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+S11(config)#interface ethernet 0/2
+S11(config-if)#switchport mode access 
+S11(config-if)#switchport access vlan 110
+S11(config-if)#exit
+S11(config)#end
+S11#copy running-config startup-config
+Destination filename [startup-config]? 
+Building configuration...
+Compressed configuration from 1449 bytes to 924 bytes[OK]
+
+
+Trunk:
+
+S11#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+S11(config)#interface ethernet 0/0
+S11(config-if)#switchport trunk encapsulation dot1q 
+S11(config-if)#switchport mode trunk 
+S11(config-if)#switchport trunk allowed vlan 110
+S11(config-if)#exit
+S11(config)#end
+S11#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+S11(config)#interface ethernet 0/1
+S11(config-if)#switchport trunk encapsulation dot1q 
+S11(config-if)#switchport mode trunk 
+S11(config-if)#switchport trunk allowed vlan 110
+S11(config-if)#exit
+S11(config)#end
+S11#copy running-config startup-config
+Destination filename [startup-config]? 
+Building configuration...
+Compressed configuration from 1641 bytes to 1029 bytes[OK]
+
+
+=========================================================================================
+S12:
+
+------------------------------------------------
+Basic Configuration
+
+
+S12#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+S12(config)#enable secret Cisco
+S12(config)#
+S12(config)#line console 0
+S12(config-line)#password Cisco
+S12(config-line)#login
+S12(config-line)#exit
+S12(config)#
+S12(config)#line vty 0 4
+S12(config-line)#password Cisco
+S12(config-line)#login
+S12(config-line)#exit
+S12(config)#
+S12(config)#service password-encryption
+S12(config)#
+S12(config)#banner motd # UNAUTHORIZED ACCESS IS PROHIBITED #
+S12(config)#end
+S12#copy running-config startup-config
+Destination filename [startup-config]? 
+Building configuration...
+Compressed configuration from 1397 bytes to 889 bytes[OK]
+
+--------------------------------------------------
+
+
+VLANs:
+
+
+S12#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+S12(config)#vlan 10
+S12(config-vlan)#name Managment
+S12(config-vlan)#vlan 20 
+S12(config-vlan)#name Research
+S12(config-vlan)#vlan 30
+S12(config-vlan)#name HR
+S12(config-vlan)#vlan 40
+S12(config-vlan)#name Marketing 
+S12(config-vlan)#vlan 50
+S12(config-vlan)#name Accounts
+S12(config-vlan)#vlan 60
+S12(config-vlan)#name Finance
+S12(config-vlan)#vlan 70
+S12(config-vlan)#name Logistics
+S12(config-vlan)#vlan 80
+S12(config-vlan)#name Customer
+S12(config-vlan)#vlan 90
+S12(config-vlan)#name Guest
+S12(config-vlan)#vlan 100
+S12(config-vlan)#name Admin
+S12(config-vlan)#vlan 110
+S12(config-vlan)#name ICT
+S12(config-vlan)#vlan 120
+S12(config-vlan)#name SERVER_ROOM
+S12(config-vlan)#end
+S12#copy running-config startup-config
+Destination filename [startup-config]? 
+Building configuration...
+Compressed configuration from 1397 bytes to 889 bytes[OK]
+
+
+Access:
+
+S12#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+S12(config)#interface ethernet 0/2
+S12(config-if)#switchport mode access 
+S12(config-if)#switchport access vlan 120
+S12(config-if)#exit
+S12(config)#end
+S12#copy running-config startup-config
+Destination filename [startup-config]? 
+Building configuration...
+Compressed configuration from 1449 bytes to 926 bytes[OK]
+
+
+Trunk:
+
+
+S12#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+S12(config)#interface ethernet 0/0
+S12(config-if)#switchport trunk encapsulation dot1q 
+S12(config-if)#switchport mode trunk 
+S12(config-if)#switchport trunk allowed vlan 120
+S12(config-if)#exit
+S12(config)#end
+S12#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+S12(config)#interface ethernet 0/1
+S12(config-if)#switchport trunk encapsulation dot1q 
+S12(config-if)#switchport mode trunk 
+S12(config-if)#switchport trunk allowed vlan 120
+S12(config-if)#exit
+S12(config)#end
+S12#copy running-config startup-config
+Destination filename [startup-config]? 
+Building configuration...
+Compressed configuration from 1641 bytes to 1024 bytes[OK]
+
+
+-----------------------------------------------------------------------------------------
+|					VPC						|
+-----------------------------------------------------------------------------------------
+
+Management: ping ip
+
+Research: ping ip
+
+HR: ping ip
+
+Marketing: ping ip
+
+Accounts: ping ip
+
+Finance: ping ip
+
+Logistics: ping ip
+
+Customer: ping ip
+
+Guest: ping ip
+
+Admin: ping ip
+
+ICT: ping ip
+
+Server: ping ip
+
+
+-----------------------------------------------------------------------------------------
+|					Network						|
+-----------------------------------------------------------------------------------------
+
+26 Networks:
+
+------------------------------------------
+10.10.10.0/30  R1_FLOOR_1 => Floor_L3_S1
+10.10.10.4/30  R1_FLOOR_1 => Floor_L3_S2
+10.10.10.8/30  R1_FLOOR_2 => Floor_L3_S1
+10.10.10.12/30 R1_FLOOR_2 => Floor_L3_S2
+
+10.10.10.16/30 R1_FLOOR_1 => R1_FLOOR_2
+10.10.10.20/30 R1_FLOOR_2 => R1_FLOOR_3
+10.10.10.24/30 R1_FLOOR_2 => R1_FLOOR_4
+10.10.10.28/30 R1_FLOOR_1 => R1_FLOOR_4
+
+10.10.10.32/30 R1_FLOOR_1 => R1_FLOOR_3
+10.10.10.36/30 R1_FLOOR_3 => R1_FLOOR_4
+10.10.10.40/30 R1_FLOOR_3 => Floor_L3_S3
+10.10.10.44/30 R1_FLOOR_3 => Floor_L3_S4
+
+10.10.10.48/30 R1_FLOOR_4 => Floor_L3_S3
+10.10.10.52/30 R1_FLOOR_4 => Floor_L3_S4
+------------------------------------------
+192.168.10.0/26   => VLAN 10
+192.168.10.64/26  => VLAN 20
+192.168.10.128/26 => VLAN 30
+
+192.168.10.192/26 => VLAN 40
+192.168.11.0/26   => VLAN 50
+192.168.11.64/26  => VLAN 60
+
+192.168.11.128/26 => VLAN 70
+192.168.11.192/26 => VLAN 80
+192.168.12.0/26   => VLAN 90
+
+192.168.12.64/26  => VLAN 100
+192.168.12.128/26 => VLAN 110
+192.168.12.192/26 => VLAN 120
