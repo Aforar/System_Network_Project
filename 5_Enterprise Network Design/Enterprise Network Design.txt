@@ -1,0 +1,165 @@
+
+
+----------------------------------------------------------------------------------
+|                                  Router R1                                     |
+----------------------------------------------------------------------------------
+
+Interfaces - HSRP - Inter_Vlan:
+
+conf t
+interface GigabitEthernet 0/0.10
+encapsulation dot1Q 10
+ip address 192.168.10.2 255.255.255.0
+ip nat inside
+standby 10 ip 192.168.10.1
+standby 10 priority 110
+standby 10 preempt
+no shutdown
+exit
+
+conf t
+interface GigabitEthernet 0/0.20
+encapsulation dot1Q 20
+ip address 192.168.20.2 255.255.255.0
+ip nat inside
+standby 20 ip 192.168.20.1
+standby 20 priority 110
+standby 20 preempt
+no shutdown
+exit
+
+conf t
+interface GigabitEthernet 0/1
+description WAN_TO_ISP
+ip address 10.10.10.2 255.255.255.0
+ip nat outside
+no shutdown
+exit
+end
+
+conf t
+ip route 0.0.0.0 0.0.0.0 10.10.10.1
+end
+copy running-config startup-config
+
+NAT-PAT-ACL:
+
+conf t
+access-list 1 permit 192.168.10.0 0.0.0.255
+access-list 1 permit 192.168.20.0 0.0.0.255
+
+ip nat inside source list 1 interface GigabitEthernet0/1 overload
+end
+copy running-config startup-config
+
+
+----------------------------------------------------------------------------------
+|                                  Router R2                                     |
+----------------------------------------------------------------------------------
+
+Interfaces - HSRP - Inter_Vlan:
+
+conf t
+interface GigabitEthernet 0/0.10
+encapsulation dot1Q 10
+ip address 192.168.10.3 255.255.255.0
+ip nat inside
+standby 10 ip 192.168.10.1
+standby 10 priority 100
+standby 10 preempt
+no shutdown
+exit
+
+conf t
+interface GigabitEthernet 0/0.20
+encapsulation dot1Q 20
+ip address 192.168.20.3 255.255.255.0
+ip nat inside
+standby 20 ip 192.168.20.1
+standby 20 priority 100
+standby 20 preempt
+no shutdown
+exit
+
+interface GigabitEthernet 0/1
+description WAN_TO_ISP
+ip address 10.10.10.3 255.255.255.0
+ip nat outside
+no shutdown
+exit
+end
+copy running-config startup-config
+
+conf t
+ip route 0.0.0.0 0.0.0.0 10.10.10.1
+end
+copy running-config startup-config
+
+
+
+NAT-PAT-ACL:
+
+conf t
+access-list 1 permit 192.168.10.0 0.0.0.255
+access-list 1 permit 192.168.20.0 0.0.0.255
+
+ip nat inside source list 1 interface GigabitEthernet0/1 overload
+end
+copy running-config startup-config
+
+----------------------------------------------------------------------------------
+|					Core L3					 |
+----------------------------------------------------------------------------------
+
+Vlan:
+
+conf t
+vlan 10
+name LAN_1
+vlan 20
+name LAN_2
+end 
+copy running-config startup-config
+
+Interfaces:
+
+conf t
+no ip routing
+
+interface Ethernet 0/0
+description TRUNK_TO_R1
+switchport trunk encapsulation dot1q
+ switchport mode trunk
+ switchport trunk allowed vlan 10,20
+ no shutdown
+exit
+
+interface Ethernet 0/1
+ description TRUNK_TO_R2
+switchport trunk encapsulation dot1q
+ switchport mode trunk
+ switchport trunk allowed vlan 10,20
+ no shutdown
+exit
+
+end
+copy running-config startup-config
+
+access:
+
+conf t
+interface ethernet 0/2
+ description VPC_1
+ switchport mode access
+ switchport access vlan 10
+ no shutdown
+
+interface ethernet 0/3
+ description VPC_2
+ switchport mode access
+ switchport access vlan 20
+ no shutdown
+exit
+end
+copy running-config startup-config
+
